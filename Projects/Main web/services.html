@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - WM Digital | Web Design & Development</title>
+    <meta name="description" content="Explore WM Digital's comprehensive web design, development, SEO, and e-commerce services. Custom solutions that drive results for your business.">
+    <!-- Three.js for 3D background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-bg: #0b0f1a;
+            --color-surface: #0f1724;
+            --color-primary: #8b5cf6; /* Brighter Purple */
+            --color-primary-600: #7c3aed;
+            --color-accent: #22d3ee; /* Bright Cyan */
+            --color-muted: #cbd5e1; /* Increased contrast */
+            --color-white: #ffffff;
+            --radius-lg: 1rem;
+            --shadow-soft: 0 6px 24px rgba(12, 18, 31, .45);
+        }
+        html { scroll-behavior: smooth; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--color-bg);
+            color: var(--color-muted);
+        }
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        /* Edge lighting effect */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            box-shadow: inset 0 0 150px 50px rgba(34, 211, 238, 0.1);
+            pointer-events: none;
+            z-index: 100;
+        }
+        .sticky-header { 
+            position: sticky; 
+            top: 0; 
+            z-index: 50; 
+            background-color: rgba(11, 15, 26, 0.8); 
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .focus-ring {
+            outline: 2px solid transparent;
+            outline-offset: 2px;
+        }
+        .focus-ring:focus-visible {
+            outline-color: var(--color-accent);
+        }
+        .btn-primary-glow {
+            background-image: linear-gradient(to right, var(--color-primary), var(--color-accent));
+            box-shadow: 0 0 15px 0 rgba(124, 58, 237, 0.5), 0 0 15px 0 rgba(34, 211, 238, 0.5);
+        }
+        .btn-primary-glow:hover {
+            box-shadow: 0 0 25px 0 rgba(124, 58, 237, 0.7), 0 0 25px 0 rgba(34, 211, 238, 0.7);
+        }
+        /* Scroll Animation Styles */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s cubic-bezier(0.175, 0.885, 0.32, 1.275), transform 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .reveal-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Staggered animation for card children */
+        .reveal-on-scroll.is-visible .reveal-child {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .glass-section {
+            background-color: rgba(15, 23, 36, 0.6); /* var(--color-surface) with alpha */
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+        .glass-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(34, 211, 238, 0.3), rgba(139, 92, 246, 0.1));
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            pointer-events: none;
+        }
+        .service-card-glow {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease-in-out;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .service-card-glow:hover {
+            box-shadow: 0 8px 40px rgba(139, 92, 246, 0.4), 0 0 30px rgba(34, 211, 238, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            border-color: rgba(139, 92, 246, 0.3);
+            transform: translateY(-5px);
+        }
+        .focus-ring:focus {
+            outline: 2px solid var(--color-accent);
+            outline-offset: 2px;
+        }
+
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal-on-scroll.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-child {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+
+        .reveal-child.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--color-accent);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: var(--color-accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        .service-card {
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--color-accent);
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.2);
+        }
+
+        .pricing-card {
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--color-primary);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.2);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--color-accent);
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(99, 102, 241, 0.1));
+        }
+
+        .process-step {
+            position: relative;
+        }
+
+        .process-step::before {
+            content: '';
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            width: 2px;
+            height: 100px;
+            background: linear-gradient(to bottom, var(--color-accent), transparent);
+            transform: translateX(-50%);
+        }
+
+        .process-step:last-child::before {
+            display: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="bg-canvas"></canvas>
+    <!-- Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-gray-900/20 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0">
+                    <a href="index.html" class="flex items-center space-x-2 focus-ring rounded">
+                        <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <span class="text-3xl font-bold tracking-wider bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">Velio</span>
+                    </a>
+                </div>
+                <nav role="navigation" class="hidden md:block">
+                    <div class="ml-10 flex items-center space-x-4">
+                        <a href="index.html" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium focus-ring">Home</a>
+                    <a href="services.html" class="text-white px-3 py-2 rounded-md text-sm font-medium focus-ring border-b-2 border-[var(--color-primary)]">Services</a>
+                    <a href="pricing.html" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium focus-ring">Pricing</a>
+                    <a href="contact.html" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium focus-ring">Contact</a>
+                    </div>
+                </nav>
+                <div class="hidden md:block">
+                    <a href="contact.html" class="inline-flex items-center px-5 py-2 rounded-lg font-semibold shadow-md transition-transform transform hover:-translate-y-0.5 focus-ring text-white btn-primary-glow">
+                        Get a free call
+                    </a>
+                </div>
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button" id="mobile-menu-button" class="bg-gray-800 bg-opacity-50 inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus-ring" aria-controls="mobile-menu" aria-expanded="false">
+                        <span class="sr-only">Open main menu</span>
+                        <svg id="hamburger-icon" class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                        <svg id="close-icon" class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-gray-900/95 backdrop-blur-lg border-t border-white/10">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="index.html" class="text-[var(--color-muted)] hover:text-white block px-3 py-3 text-base font-medium min-h-[44px] flex items-center">Home</a>
+                    <a href="services.html" class="text-white block px-3 py-3 text-base font-medium bg-[var(--color-primary)]/20 min-h-[44px] flex items-center">Services</a>
+                    <a href="pricing.html" class="text-[var(--color-muted)] hover:text-white block px-3 py-3 text-base font-medium min-h-[44px] flex items-center">Pricing</a>
+                    <a href="contact.html" class="text-[var(--color-muted)] hover:text-white block px-3 py-3 text-base font-medium min-h-[44px] flex items-center">Contact</a>
+                <div class="px-3 py-2">
+                    <a href="contact.html" class="inline-flex items-center px-5 py-3 rounded-lg font-semibold shadow-md transition-transform transform hover:-translate-y-0.5 focus-ring text-white btn-primary-glow w-full justify-center min-h-[44px]">
+                        Get a free call
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-12 px-4 sm:px-6 lg:px-8 reveal-on-scroll">
+        <div class="max-w-6xl mx-auto text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">
+                How We <span class="text-gradient">Work</span>
+            </h1>
+            <p class="text-xl text-[var(--color-muted)] max-w-3xl mx-auto mb-8">
+                A transparent, structured process for delivering high-performance websites on time and on budget.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#process" class="btn-primary-glow text-white font-semibold py-3 px-8 rounded-lg text-lg transition duration-300 focus-ring transform hover:scale-105">
+                    View Our Process
+                </a>
+                <a href="pricing.html" class="border-2 border-[var(--color-accent)] text-[var(--color-accent)] hover:bg-[var(--color-accent)] hover:text-white font-semibold py-3 px-8 rounded-lg text-lg transition duration-300 focus-ring">
+                    Get Started
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Overview -->
+    <section id="process" class="py-16 px-4 sm:px-6 lg:px-8 reveal-on-scroll">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Step 1: Initial Consultation -->
+                <div class="glass-section rounded-2xl p-8 reveal-child" style="animation-delay: 0.1s;">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center mr-4">
+                            <span class="text-white font-bold text-lg">1</span>
+                        </div>
+                        <h3 class="text-2xl font-bold">Initial Consultation</h3>
+                    </div>
+                    <p class="text-[var(--color-muted)] mb-4">
+                        This is a 30-minute strategy call to define the scope and objectives of your project.
+                    </p>
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="font-semibold text-white mb-2">What we do:</h4>
+                            <p class="text-[var(--color-muted)] text-sm">
+                                We assess your business requirements, target audience, and technical needs. We'll discuss your goals and recommend the specific plan and services required to achieve them.
+                            </p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-white mb-2">What you do:</h4>
+                            <p class="text-[var(--color-muted)] text-sm">
+                                You provide details about your business, objectives, and any specific functionality you require for your website.
+                            </p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-[var(--color-accent)] mb-2">Outcome:</h4>
+                            <p class="text-[var(--color-muted)] text-sm">
+                                A formal proposal detailing the project scope, deliverables, timeline, and a precise quote based on your chosen plan.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Design & Content Finalization -->
+                <div class="glass-section rounded-2xl p-8 reveal-child" style="animation-delay: 0.2s;">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-teal-600 rounded-full flex items-center justify-center mr-4">
+                            <span class="text-white font-bold text-lg">2</span>
+                        </div>
+                        <h3 class="text-2xl font-bold">Design & Content Finalization</h3>
+                    </div>
+                    <p class="text-[var(--color-muted)] mb-4">
+                        This phase establishes the complete visual blueprint for your website, tailored to your selected plan.
+                    </p>
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="font-semibold text-white mb-2">For our Starter & Fast plans:</h4>
+                            <p class="text-[var(--color-muted)] text-sm">
+                                Get your new website in as little as one day. We present our collection of professional, high-performing templates. You select a layout that aligns with your brand, provide us with your content, and we customize it with your logo and colors to get you online fast.
+                            </p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-white mb-2">For our Pro & Growth plans:</h4>
+                            <p class="text-[var(--color-muted)] text-sm">
+                                We work with you to create a unique website that perfectly matches your vision. We skip the complex technical jargon and focus on a collaborative process to understand what you want, ensuring the final design is perfectly tailored to your business.
+                            </p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-[var(--color-accent)] mb-2">Outcome:</h4>
+                            <p class="text-[var(--color-muted)] text-sm">
+                                A client-approved final design and all necessary content, ready for development.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Development & Implementation -->
+                <div class="glass-section rounded-2xl p-8 reveal-child" style="animation-delay: 0.3s;">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-600 rounded-full flex items-center justify-center mr-4">
+                            <span class="text-white font-bold text-lg">3</span>
+                        </div>
+                        <h3 class="text-2xl font-bold">Development & Implementation</h3>
+                    </div>
+                    <p class="text-[var(--color-muted)] mb-4">
+                        We translate the approved design into a fully functional, high-performance website.
+                    </p>
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="font-semibold text-white mb-2">What we do:</h4>
+                            <p class="text-[var(--color-muted)] text-sm">
+                                Our development is focused on speed, security, and quality. We write clean, optimized code and ensure a flawless, responsive experience across all devices.
+                            </p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-white mb-2">What you do:</h4>
+                            <p class="text-[var(--color-muted)] text-sm">
+                                We maintain clear communication throughout the build, providing updates and requesting clarification as needed.
+                            </p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-[var(--color-accent)] mb-2">Outcome:</h4>
+                            <p class="text-[var(--color-muted)] text-sm">
+                                A completed website, deployed to a private staging server for your review and quality assurance testing.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Final Review & Deployment -->
+                <div class="glass-section rounded-2xl p-8 reveal-child" style="animation-delay: 0.4s;">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-br from-pink-500 to-purple-600 rounded-full flex items-center justify-center mr-4">
+                            <span class="text-white font-bold text-lg">4</span>
+                        </div>
+                        <h3 class="text-2xl font-bold">Final Review & Deployment</h3>
+                    </div>
+                    <p class="text-[var(--color-muted)] mb-4">
+                        The final phase before your website goes live.
+                    </p>
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="font-semibold text-white mb-2">What we do:</h4>
+                            <p class="text-[var(--color-muted)] text-sm">
+                                We conduct a final walkthrough of the staging site with you. Upon receiving your final approval, we manage the entire deployment process, including domain configuration and security certificate installation.
+                            </p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-white mb-2">What you do:</h4>
+                            <p class="text-[var(--color-muted)] text-sm">
+                                You perform a final review of the website to ensure all requirements have been met and provide your official sign-off for launch.
+                            </p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-[var(--color-accent)] mb-2">Outcome:</h4>
+                            <p class="text-[var(--color-muted)] text-sm">
+                                Your new website is successfully launched and live to the public.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Services -->
+    <!-- Web Design Section -->
+    <section id="web-design" class="py-8 sm:py-12 lg:py-16 px-4 sm:px-6 lg:px-8 reveal-on-scroll glass-section">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-6 lg:gap-8 items-center">
+                <div class="reveal-child" style="animation-delay: 0.1s;">
+                    <h2 class="text-3xl font-bold mb-6">Web Design That <span class="text-gradient">Converts</span></h2>
+                    <p class="text-[var(--color-muted)] mb-8">
+                        Beautiful, user-centered designs that convert visitors into customers with strategic UX and responsive layouts.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-5 h-5 bg-[var(--color-accent)] rounded-full flex items-center justify-center flex-shrink-0">
+                                <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <span class="text-white font-medium">Intuitive UX Design</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-5 h-5 bg-[var(--color-accent)] rounded-full flex items-center justify-center flex-shrink-0">
+                                <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <span class="text-white font-medium">Mobile Responsive</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-5 h-5 bg-[var(--color-accent)] rounded-full flex items-center justify-center flex-shrink-0">
+                                <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <span class="text-white font-medium">Brand Integration</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-5 h-5 bg-[var(--color-accent)] rounded-full flex items-center justify-center flex-shrink-0">
+                                <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <span class="text-white font-medium">Conversion Focused</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="pricing.html" class="btn-primary-glow text-white font-semibold py-3 px-6 rounded-lg transition duration-300 focus-ring text-center">
+                            View Portfolio
+                        </a>
+                        <a href="pricing.html" class="border-2 border-[var(--color-accent)] text-[var(--color-accent)] hover:bg-[var(--color-accent)] hover:text-white font-semibold py-3 px-6 rounded-lg transition duration-300 focus-ring text-center">
+                            Get Quote
+                        </a>
+                    </div>
+                </div>
+                <div class="reveal-child" style="animation-delay: 0.2s;">
+                    <div class="bg-gradient-to-br from-[var(--color-primary)]/20 to-[var(--color-accent)]/20 rounded-2xl p-6">
+                        <h3 class="text-xl font-bold mb-6 text-center">Our Process</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-6 h-6 bg-[var(--color-accent)] rounded-full flex items-center justify-center text-white font-bold text-xs">1</div>
+                                <span class="font-medium text-sm">Research</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-6 h-6 bg-[var(--color-accent)] rounded-full flex items-center justify-center text-white font-bold text-xs">2</div>
+                                <span class="font-medium text-sm">Wireframe</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-6 h-6 bg-[var(--color-accent)] rounded-full flex items-center justify-center text-white font-bold text-xs">3</div>
+                                <span class="font-medium text-sm">Design</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-6 h-6 bg-[var(--color-accent)] rounded-full flex items-center justify-center text-white font-bold text-xs">4</div>
+                                <span class="font-medium text-sm">Optimize</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Development Section -->
+    <section id="development" class="py-8 sm:py-12 lg:py-16 px-4 sm:px-6 lg:px-8 reveal-on-scroll">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-6 lg:gap-8 items-center">
+
+                <div class="reveal-child order-1 lg:order-2" style="animation-delay: 0.1s;">
+                    <h2 class="text-3xl font-bold mb-6">Modern Web Development</h2>
+                    <p class="text-[var(--color-muted)] mb-8">
+                        Fast, secure, and scalable websites built with cutting-edge technologies that grow with your business.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-5 h-5 bg-[var(--color-primary)] rounded-full flex items-center justify-center flex-shrink-0">
+                                <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                </svg>
+                            </div>
+                            <span class="text-white font-medium">Lightning Fast</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-5 h-5 bg-[var(--color-primary)] rounded-full flex items-center justify-center flex-shrink-0">
+                                <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                                </svg>
+                            </div>
+                            <span class="text-white font-medium">Enterprise Security</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-5 h-5 bg-[var(--color-primary)] rounded-full flex items-center justify-center flex-shrink-0">
+                                <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"></path>
+                                </svg>
+                            </div>
+                            <span class="text-white font-medium">Scalable Architecture</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-5 h-5 bg-[var(--color-primary)] rounded-full flex items-center justify-center flex-shrink-0">
+                                <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                            </div>
+                            <span class="text-white font-medium">Easy Maintenance</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="pricing.html" class="btn-primary-glow text-white font-semibold py-3 px-6 rounded-lg transition duration-300 focus-ring text-center">
+                            View Work
+                        </a>
+                        <a href="pricing.html" class="border-2 border-[var(--color-primary)] text-[var(--color-primary)] hover:bg-[var(--color-primary)] hover:text-white font-semibold py-3 px-6 rounded-lg transition duration-300 focus-ring text-center">
+                            Get Started
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- After Launch Section -->
+    <section id="after-launch" class="py-8 sm:py-12 lg:py-16 px-4 sm:px-6 lg:px-8 reveal-on-scroll glass-section">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-8 sm:mb-10 lg:mb-12">
+                <h2 class="text-3xl font-bold mb-4">After Launch: Ongoing Support & Services</h2>
+                <p class="text-[var(--color-muted)] max-w-3xl mx-auto">
+                    Our commitment continues after the initial project is complete.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-6 lg:gap-8 items-start">
+                <div class="reveal-child" style="animation-delay: 0.1s;">
+                    <div class="bg-gradient-to-br from-[var(--color-primary)]/20 to-[var(--color-secondary)]/20 rounded-2xl p-6 sm:p-8 h-full">
+                        <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-center">Ongoing Support</h3>
+                        <p class="text-[var(--color-muted)] text-center mb-6">
+                            For our monthly plans, we provide comprehensive technical support, including hosting management, security monitoring, and regular software updates to ensure optimal performance.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-5 h-5 bg-[var(--color-primary)] rounded-full flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <span class="text-sm text-[var(--color-muted)]">Hosting management</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-5 h-5 bg-[var(--color-primary)] rounded-full flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <span class="text-sm text-[var(--color-muted)]">Security monitoring</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-5 h-5 bg-[var(--color-primary)] rounded-full flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <span class="text-sm text-[var(--color-muted)]">Regular software updates</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-5 h-5 bg-[var(--color-primary)] rounded-full flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <span class="text-sm text-[var(--color-muted)]">Performance optimization</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal-child" style="animation-delay: 0.2s;">
+                    <div class="bg-gradient-to-br from-[var(--color-secondary)]/20 to-[var(--color-accent)]/20 rounded-2xl p-6 sm:p-8 h-full">
+                        <div class="w-16 h-16 bg-gradient-to-br from-orange-500 to-red-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4V2a1 1 0 011-1h8a1 1 0 011 1v2h4a1 1 0 010 2h-1v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6H3a1 1 0 110-2h4z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-center">Optional Add-On: Social Media Marketing (SMMA)</h3>
+                        <p class="text-[var(--color-muted)] text-center mb-6">
+                            To increase traffic and lead generation for your new website, we can connect you with our trusted social media partner for a separate, specialized marketing campaign.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-5 h-5 bg-[var(--color-secondary)] rounded-full flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <span class="text-sm text-[var(--color-muted)]">Increased website traffic</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-5 h-5 bg-[var(--color-secondary)] rounded-full flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <span class="text-sm text-[var(--color-muted)]">Lead generation campaigns</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-5 h-5 bg-[var(--color-secondary)] rounded-full flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <span class="text-sm text-[var(--color-muted)]">Trusted partner network</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-5 h-5 bg-[var(--color-secondary)] rounded-full flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <span class="text-sm text-[var(--color-muted)]">Specialized marketing expertise</span>
+                            </div>
+                        </div>
+                        <div class="mt-6 text-center">
+                            <a href="pricing.html" class="inline-block bg-[var(--color-secondary)] hover:bg-[var(--color-secondary)]/80 text-white font-semibold py-3 px-6 rounded-lg transition duration-300 focus-ring">
+                                Learn More
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+
+
+    <!-- CTA Section -->
+    <section class="py-8 sm:py-12 lg:py-16 px-4 sm:px-6 lg:px-8 reveal-on-scroll">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="glass-section rounded-2xl p-6 sm:p-8 lg:p-12">
+                <h2 class="text-3xl font-bold mb-6">
+                    Ready to Transform Your <span class="gradient-text">Digital Presence?</span>
+                </h2>
+                <p class="text-xl text-[var(--color-muted)] mb-8 max-w-2xl mx-auto">
+                    Let's discuss your project and create a custom solution that drives real results for your business.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="pricing.html" class="btn-primary-glow text-white font-semibold py-4 px-8 rounded-lg text-lg transition duration-300 focus-ring transform hover:scale-105">
+                        Start Your Project
+                    </a>
+                    <a href="pricing.html" class="border-2 border-[var(--color-accent)] text-[var(--color-accent)] hover:bg-[var(--color-accent)] hover:text-white font-semibold py-4 px-8 rounded-lg text-lg transition duration-300 focus-ring">
+                        View Our Work
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="glass-section py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <!-- Company Info -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <span class="text-2xl font-bold gradient-text">WM Digital</span>
+                    </div>
+                    <p class="text-[var(--color-muted)] mb-4 max-w-md">
+                        We create digital experiences that drive real business growth. From stunning designs to powerful development, we're your partner in digital success.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-[var(--color-muted)] hover:text-[var(--color-accent)] transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-[var(--color-muted)] hover:text-[var(--color-accent)] transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-[var(--color-muted)] hover:text-[var(--color-accent)] transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-[var(--color-muted)] hover:text-[var(--color-accent)] transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24c6.624 0 11.99-5.367 11.99-11.987C24.007 5.367 18.641.001 12.017.001z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-[var(--color-muted)] hover:text-[var(--color-accent)] transition-colors">Home</a></li>
+                <li><a href="about.html" class="text-[var(--color-muted)] hover:text-[var(--color-accent)] transition-colors">About</a></li>
+                <li><a href="services.html" class="text-[var(--color-accent)] font-semibold">Services</a></li>
+                <li><a href="services.html" class="text-[var(--color-muted)] hover:text-[var(--color-accent)] transition-colors">Portfolio</a></li>
+                <li><a href="resources.html" class="text-[var(--color-muted)] hover:text-[var(--color-accent)] transition-colors">Resources</a></li>
+                <li><a href="contact.html" class="text-[var(--color-muted)] hover:text-[var(--color-accent)] transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h4 class="font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#web-design" class="text-[var(--color-muted)] hover:text-[var(--color-accent)] transition-colors">Web Design</a></li>
+                        <li><a href="#development" class="text-[var(--color-muted)] hover:text-[var(--color-accent)] transition-colors">Development</a></li>
+                        <li><a href="#seo" class="text-[var(--color-muted)] hover:text-[var(--color-accent)] transition-colors">SEO</a></li>
+                        <li><a href="#ecommerce" class="text-[var(--color-muted)] hover:text-[var(--color-accent)] transition-colors">E-commerce</a></li>
+                        <li><a href="contact.html" class="text-[var(--color-muted)] hover:text-[var(--color-accent)] transition-colors">Consulting</a></li>
+                <li><a href="contact.html" class="text-[var(--color-muted)] hover:text-[var(--color-accent)] transition-colors">Support</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Footer -->
+            <div class="border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-[var(--color-muted)] text-sm mb-4 md:mb-0">
+                    © 2024 WM Digital. All rights reserved.
+                </p>
+                <div class="flex space-x-6 text-sm">
+                    <a href="privacy-policy.html" class="text-[var(--color-muted)] hover:text-[var(--color-accent)] transition-colors">Privacy Policy</a>
+            <a href="terms-of-service.html" class="text-[var(--color-muted)] hover:text-[var(--color-accent)] transition-colors">Terms of Service</a>
+                        <a href="#" class="text-[var(--color-muted)] hover:text-[var(--color-accent)] transition-colors">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (mobileMenu && mobileMenuBtn && !mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                mobileMenu.classList.add('hidden');
+            }
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    
+                    // Animate children with delay
+                    const children = entry.target.querySelectorAll('.reveal-child');
+                    children.forEach((child, index) => {
+                        setTimeout(() => {
+                            child.classList.add('revealed');
+                        }, index * 100);
+                    });
+                }
+            });
+        }, observerOptions);
+
+        // Observe all reveal elements
+        document.querySelectorAll('.reveal-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add floating animation to service cards
+        const serviceCards = document.querySelectorAll('.service-card');
+        serviceCards.forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.5}s`;
+            card.classList.add('floating');
+        });
+
+        // --- Sticky Header with Enhanced Transparency ---
+        const header = document.querySelector('header');
+        
+        function updateHeaderOnScroll() {
+            if (!header) return;
+            const scrolled = window.scrollY > 50;
+            if (scrolled) {
+                header.style.backgroundColor = 'rgba(17, 24, 39, 0.95)';
+                header.style.backdropFilter = 'blur(16px)';
+                header.style.borderBottomColor = 'rgba(255, 255, 255, 0.2)';
+            } else {
+                header.style.backgroundColor = 'rgba(17, 24, 39, 0.2)';
+                header.style.backdropFilter = 'blur(8px)';
+                header.style.borderBottomColor = 'rgba(255, 255, 255, 0.1)';
+            }
+        }
+        
+        window.addEventListener('scroll', updateHeaderOnScroll);
+        updateHeaderOnScroll(); // Initial call
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- 3D Particle Network Background ---
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('bg-canvas'), alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            camera.position.z = 300;
+
+            let particles, positions, lines, lineMaterial;
+            const particleCount = 100;
+            const maxDistance = 100;
+            let mouseX = 0, mouseY = 0;
+
+            function initParticles() {
+                particles = new THREE.BufferGeometry();
+                positions = new Float32Array(particleCount * 3);
+
+                for (let i = 0; i < particleCount; i++) {
+                    const x = Math.random() * 800 - 400;
+                    const y = Math.random() * 800 - 400;
+                    const z = Math.random() * 800 - 400;
+                    positions[i * 3] = x;
+                    positions[i * 3 + 1] = y;
+                    positions[i * 3 + 2] = z;
+                }
+                particles.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+                const particleMaterial = new THREE.PointsMaterial({ color: 0x8b5cf6, size: 2 });
+                const particleSystem = new THREE.Points(particles, particleMaterial);
+                scene.add(particleSystem);
+
+                lineMaterial = new THREE.LineBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.1 });
+                const lineGeometry = new THREE.BufferGeometry();
+                lines = new THREE.LineSegments(lineGeometry, lineMaterial);
+                scene.add(lines);
+            }
+
+            function animateParticles() {
+                requestAnimationFrame(animateParticles);
+                
+                const p = particles.attributes.position.array;
+                for (let i = 0; i < particleCount; i++) {
+                    p[i * 3 + 2] += 0.3;
+                    if (p[i * 3 + 2] > 400) {
+                        p[i * 3 + 2] = -400;
+                    }
+                }
+                particles.attributes.position.needsUpdate = true;
+
+                const linePositions = [];
+                for (let i = 0; i < particleCount; i++) {
+                    for (let j = i + 1; j < particleCount; j++) {
+                        const dx = p[i * 3] - p[j * 3];
+                        const dy = p[i * 3 + 1] - p[j * 3 + 1];
+                        const dz = p[i * 3 + 2] - p[j * 3 + 2];
+                        const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+
+                        if (dist < maxDistance) {
+                            linePositions.push(p[i * 3], p[i * 3 + 1], p[i * 3 + 2]);
+                            linePositions.push(p[j * 3], p[j * 3 + 1], p[j * 3 + 2]);
+                        }
+                    }
+                }
+                lines.geometry.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
+                
+                camera.position.x += (mouseX - camera.position.x) * 0.05;
+                camera.position.y += (-mouseY - camera.position.y) * 0.05;
+                camera.lookAt(scene.position);
+
+                renderer.render(scene, camera);
+            }
+
+            function onMouseMove(event) {
+                mouseX = (event.clientX - window.innerWidth / 2) / 5;
+                mouseY = (event.clientY - window.innerHeight / 2) / 5;
+            }
+            
+            document.addEventListener('mousemove', onMouseMove);
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+
+            initParticles();
+            animateParticles();
+
+            // --- Scroll Animations ---
+            const animationObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            const sectionsToReveal = document.querySelectorAll('.reveal-on-scroll');
+            sectionsToReveal.forEach(section => {
+                animationObserver.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>

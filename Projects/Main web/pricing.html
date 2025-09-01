@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Primary Meta Tags -->
+    <title>Pricing — WM Digital Web Design & Development Plans</title>
+    <meta name="description" content="Choose the perfect web design plan for your business. From €150/month starter plans to custom enterprise solutions. Clear pricing, no hidden fees." />
+    <link rel="canonical" href="https://yourdomain.com/pricing" />
+
+    <!-- Performance Preconnects -->
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" as="style">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://yourdomain.com/pricing" />
+    <meta property="og:title" content="Pricing — WM Digital Web Design & Development Plans" />
+    <meta property="og:description" content="Choose the perfect web design plan for your business. From €150/month starter plans to custom enterprise solutions." />
+    <meta property="og:image" content="https://placehold.co/1200x630/0f1724/ffffff?text=WM+Digital+Pricing" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://yourdomain.com/pricing" />
+    <meta property="twitter:title" content="Pricing — WM Digital Web Design & Development Plans" />
+    <meta property="twitter:description" content="Choose the perfect web design plan for your business. From €150/month starter plans to custom enterprise solutions." />
+    <meta property="twitter:image" content="https://placehold.co/1200x630/0f1724/ffffff?text=WM+Digital+Pricing" />
+
+    <!-- Production-ready CSS (replaces Tailwind CDN) -->
+    <!-- <link rel="stylesheet" href="/dist/styles.css"> -->
+    <!-- Using CDN for demonstration purposes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- JSON-LD Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "WM Digital",
+      "url": "https://yourdomain.com",
+      "logo": "https://yourdomain.com/images/logo.png",
+      "sameAs": ["https://www.linkedin.com/company/your","https://twitter.com/your"],
+      "contactPoint": [{
+        "@type": "ContactPoint",
+        "telephone": "+32-499-123-456",
+        "contactType": "customer service",
+        "areaServed": "BE",
+        "email": "hello@wmdigital.com"
+      }]
+    }
+    </script>
+    
+    <!-- Google Tag Manager -->
+    <script>
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-XXXX');</script>
+    <!-- End GTM -->
+
+    <!-- reCAPTCHA v3: Replace YOUR_SITE_KEY with your actual key -->
+    <script src="https://www.google.com/recaptcha/api.js?render=YOUR_SITE_KEY"></script>
+
+    <!-- Three.js for 3D background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <style>
+        :root {
+            --color-bg: #0b0f1a;
+            --color-surface: #0f1724;
+            --color-primary: #8b5cf6; /* Brighter Purple */
+            --color-primary-600: #7c3aed;
+            --color-accent: #22d3ee; /* Bright Cyan */
+            --color-muted: #cbd5e1; /* Increased contrast */
+            --color-white: #ffffff;
+            --radius-lg: 1rem;
+            --shadow-soft: 0 6px 24px rgba(12, 18, 31, .45);
+        }
+        html { scroll-behavior: smooth; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--color-bg);
+            color: var(--color-muted);
+        }
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        /* Edge lighting effect */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            box-shadow: inset 0 0 150px 50px rgba(34, 211, 238, 0.1);
+            pointer-events: none;
+            z-index: 100;
+        }
+        .sticky-header { 
+            position: sticky; 
+            top: 0; 
+            z-index: 50; 
+            background-color: rgba(11, 15, 26, 0.8); 
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .focus-ring {
+            outline: 2px solid transparent;
+            outline-offset: 2px;
+        }
+        .focus-ring:focus-visible {
+            outline-color: var(--color-accent);
+        }
+        .btn-primary-glow {
+            background-image: linear-gradient(to right, var(--color-primary), var(--color-accent));
+            box-shadow: 0 0 15px 0 rgba(124, 58, 237, 0.5), 0 0 15px 0 rgba(34, 211, 238, 0.5);
+        }
+        .btn-primary-glow:hover {
+            box-shadow: 0 0 25px 0 rgba(124, 58, 237, 0.7), 0 0 25px 0 rgba(34, 211, 238, 0.7);
+        }
+        .exit-modal {
+            transition: opacity 0.3s ease-in-out;
+        }
+        /* Scroll Animation Styles */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s cubic-bezier(0.175, 0.885, 0.32, 1.275), transform 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .reveal-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Staggered animation for card children */
+        .reveal-on-scroll.is-visible .reveal-child {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* FAQ Styles */
+        .faq-answer {
+            transition: opacity 0.3s ease-in-out;
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .pricing-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.2);
+        }
+        .comparison-table {
+            background: rgba(15, 23, 36, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <canvas id="bg-canvas"></canvas>
+    <!-- GTM (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXX" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End GTM (noscript) -->
+
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:top-4 focus:left-4 focus:px-4 focus:py-2 focus:bg-white focus:text-black rounded-lg">Skip to main content</a>
+
+    <!-- Main Container -->
+    <div class="max-w-6xl mx-auto bg-transparent shadow-2xl rounded-b-xl overflow-hidden">
+
+        <!-- Header -->
+        <header id="main-header" class="fixed top-0 left-0 right-0 z-50 bg-gray-900/20 backdrop-blur-md border-b border-white/10 transition-all duration-300">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-20"> 
+                     <div class="flex-shrink-0">
+                         <a href="index.html" class="flex items-center space-x-2 text-white text-2xl font-bold tracking-wider focus-ring rounded group">
+                             <div class="w-8 h-8 bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-accent)] rounded-lg flex items-center justify-center transform group-hover:scale-110 transition-transform duration-300">
+                                 <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                 </svg>
+                             </div>
+                             <span class="bg-gradient-to-r from-white to-[var(--color-accent)] bg-clip-text text-transparent">Velio</span>
+                         </a>
+                     </div> 
+                     <nav role="navigation" class="hidden md:block"> 
+                         <div class="ml-10 flex items-center space-x-4"> 
+                             <a href="index.html" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium focus-ring">Home</a>
+                        <a href="services.html" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium focus-ring">Services</a>
+                        <a href="pricing.html" class="text-white px-3 py-2 rounded-md text-sm font-medium focus-ring bg-[var(--color-primary)]/20">Pricing</a>
+                        <a href="contact.html" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium focus-ring">Contact</a> 
+                         </div> 
+                     </nav> 
+                     <div class="hidden md:block"> 
+                          <a href="contact.html" class="inline-flex items-center px-5 py-3 rounded-lg font-semibold shadow-md transition-transform transform hover:-translate-y-0.5 focus-ring text-white btn-primary-glow"> 
+                             Get a free call 
+                         </a> 
+                     </div> 
+                     <div class="-mr-2 flex md:hidden"> 
+                         <button type="button" id="mobile-menu-button" class="bg-gray-800 bg-opacity-50 inline-flex items-center justify-center p-3 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus-ring min-h-[44px] min-w-[44px]" aria-controls="mobile-menu" aria-expanded="false"> 
+                             <span class="sr-only">Open main menu</span> 
+                             <svg id="hamburger-icon" class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg> 
+                             <svg id="close-icon" class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg> 
+                         </button> 
+                     </div> 
+                 </div>
+            </div>
+            <div role="dialog" aria-modal="true" class="md:hidden hidden" id="mobile-menu">
+                <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-gray-900/95 backdrop-blur-lg rounded-b-lg border-t border-white/10">
+                    <a href="index.html" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-3 rounded-md text-base font-medium min-h-[44px] flex items-center">Home</a>
+                        <a href="services.html" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-3 rounded-md text-base font-medium min-h-[44px] flex items-center">Services</a>
+                        <a href="pricing.html" class="text-white bg-[var(--color-primary)]/20 block px-3 py-3 rounded-md text-base font-medium min-h-[44px] flex items-center">Pricing</a>
+                        <a href="contact.html" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-3 rounded-md text-base font-medium min-h-[44px] flex items-center">Contact</a>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content">
+            <!-- Hero Section -->
+            <section class="relative">
+                <div class="relative max-w-6xl mx-auto text-center px-4 sm:px-6 lg:px-8 pt-24 sm:pt-32 lg:pt-40 pb-12 sm:pb-16 lg:pb-20">
+                    <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-tight mb-6">
+                        Simple, <span class="text-gradient">Transparent Pricing</span> for Every Business
+                    </h1>
+                    <p class="mt-4 max-w-3xl mx-auto text-lg sm:text-xl md:text-2xl text-[var(--color-muted)] leading-relaxed mb-8">
+                        Choose the perfect plan for your business. No hidden fees, no surprises. Just a professional website that delivers results.
+                    </p>
+                    <div class="flex flex-col sm:flex-row sm:justify-center gap-4">
+                        <a href="#pricing-plans" class="inline-block btn-primary-glow text-white font-semibold py-3 px-8 rounded-lg text-lg transition duration-300 focus-ring transform hover:scale-105">View All Plans</a>
+                        <a href="pricing.html" class="inline-block bg-gray-700 bg-opacity-50 text-white font-semibold py-3 px-8 rounded-lg text-lg hover:bg-gray-600 transition duration-300 focus-ring">Get Custom Quote</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pricing Plans Section -->
+            <section id="pricing-plans" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 reveal-on-scroll">
+                <div class="max-w-7xl mx-auto">
+                    <div class="text-center mb-12">
+                        <h2 class="text-base font-semibold text-[var(--color-accent)] tracking-wide uppercase">Pricing Plans</h2>
+                        <p class="mt-2 text-3xl font-bold text-white tracking-tight sm:text-4xl">Choose Your Perfect Plan</p>
+                        <p class="mt-4 text-lg text-[var(--color-muted)] max-w-2xl mx-auto">From quick launches to enterprise solutions, we have a plan that fits your needs and budget.</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Starter Plan -->
+                        <div class="pricing-card border border-gray-700 rounded-xl p-6 flex flex-col reveal-child" style="animation-delay: 0.1s;">
+                            <h3 class="text-2xl font-bold text-white mb-2">Starter</h3>
+                            <h4 class="text-3xl font-bold text-[var(--color-accent)] mb-2">€150<span class="text-lg font-normal text-gray-400">/month</span></h4>
+                             <p class="text-gray-300 mb-2">(12-month minimum)</p>
+                             <p class="text-gray-300 mb-6"><strong>Best for:</strong> New businesses or professionals needing a professional online presence, fast. The monthly fee covers 100% hosting costs only.</p>
+                            <ul class="space-y-3 flex-grow mb-6">
+                                <li class="flex items-start text-gray-300">
+                                    <svg class="w-5 h-5 text-green-400 mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    <span><strong>Fast, Mobile-Friendly Website:</strong> A professional site built from our proven, high-performing templates.</span>
+                                </li>
+                                <li class="flex items-start text-gray-300">
+                                    <svg class="w-5 h-5 text-green-400 mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    <span><strong>Template-Based Design:</strong> We customize the template with your logo, colors, and content to match your brand.</span>
+                                </li>
+                                <li class="flex items-start text-gray-300">
+                                    <svg class="w-5 h-5 text-green-400 mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    <span><strong>Contact Form Integration:</strong> Makes it easy for customers to get in touch.</span>
+                                </li>
+                                <li class="flex items-start text-gray-300">
+                                    <svg class="w-5 h-5 text-green-400 mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    <span><strong>Basic SEO Setup:</strong> We build your site with SEO best practices to help you get found on Google.</span>
+                                </li>
+                                <li class="flex items-start text-gray-300">
+                                    <svg class="w-5 h-5 text-green-400 mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    <span><strong>2 Rounds of Revisions:</strong> We'll work with you to get the details just right.</span>
+                                </li>
+                            </ul>
+                            <div class="mt-auto">
+                                <a href="contact.html?plan=starter" class="w-full inline-flex justify-center py-3 px-6 border border-transparent shadow-sm text-base font-medium rounded-md text-white bg-[var(--color-primary)] hover:bg-[var(--color-primary-600)] focus-ring transition duration-300">Get Started</a>
+                            </div>
+                        </div>
+
+                        <!-- Fast Plan -->
+                        <div class="pricing-card border border-gray-700 rounded-xl p-6 flex flex-col reveal-child" style="animation-delay: 0.2s;">
+                            <h3 class="text-2xl font-bold text-white mb-2">Fast</h3>
+                            <h4 class="text-3xl font-bold text-[var(--color-accent)] mb-2">€1,500</h4>
+                            <p class="text-gray-300 mb-2">(One-time payment)</p>
+                            <p class="text-gray-300 mb-6"><strong>Best for:</strong> Businesses needing a high-quality website with a very quick turnaround.</p>
+                            <ul class="space-y-3 flex-grow mb-6">
+                                <li class="flex items-start text-gray-300">
+                                    <svg class="w-5 h-5 text-green-400 mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    <span><strong>Website built from our high-performing templates:</strong> A high-quality website based on one of our premium, high-performing templates.</span>
+                                </li>
+                                <li class="flex items-start text-gray-300">
+                                    <svg class="w-5 h-5 text-green-400 mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    <span><strong>1-2 Days Delivery:</strong> Get your professional website live in record time.</span>
+                                </li>
+                                <li class="flex items-start text-gray-300">
+                                    <svg class="w-5 h-5 text-green-400 mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    <span><strong>Up to 5 Pages:</strong> Perfect for showcasing your services, portfolio, and company information.</span>
+                                </li>
+                                <li class="flex items-start text-gray-300">
+                                    <svg class="w-5 h-5 text-green-400 mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    <span><strong>Advanced SEO Optimization:</strong> A deeper focus on keywords and on-page SEO to improve your ranking.</span>
+                                </li>
+                                <li class="flex items-start text-gray-300">
+                                    <svg class="w-5 h-5 text-green-400 mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    <span><strong>3 Rounds of Revisions:</strong> More opportunities to refine the design and content.</span>
+                                </li>
+                            </ul>
+                            <div class="mt-auto">
+                                <a href="contact.html?plan=fast" class="w-full inline-flex justify-center py-3 px-6 border border-transparent shadow-sm text-base font-medium rounded-md text-white bg-[var(--color-primary)] hover:bg-[var(--color-primary-600)] focus-ring transition duration-300">Launch Fast Now</a>
+                            </div>
+                        </div>
+
+                        <!-- Pro Plan -->
+                        <div class="pricing-card border border-gray-700 rounded-xl p-6 flex flex-col reveal-child" style="animation-delay: 0.3s;">
+                            <h3 class="text-2xl font-bold text-white mb-2">Pro</h3>
+                            <h4 class="text-3xl font-bold text-[var(--color-accent)] mb-2">€3000</h4>
+                            <p class="text-gray-300 mb-2">(One-time payment)</p>
+                            <p class="text-gray-300 mb-6"><strong>Best for:</strong> Established businesses looking for a premium, custom-designed website to stand out from the competition.</p>
+                            <ul class="space-y-3 flex-grow mb-6">
+                                <li class="flex items-start text-gray-300">
+                                    <svg class="w-5 h-5 text-green-400 mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    <span><strong>Premium Custom Design:</strong> A unique website designed from scratch, tailored specifically to your brand and goals.</span>
+                                </li>
+                                <li class="flex items-start text-gray-300">
+                                    <svg class="w-5 h-5 text-green-400 mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    <span><strong>Advanced Features &amp; Animations:</strong> We'll add professional animations and features to create an engaging user experience.</span>
+                                </li>
+                                <li class="flex items-start text-gray-300">
+                                    <svg class="w-5 h-5 text-green-400 mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    <span><strong>E-commerce Ready:</strong> Built with e-commerce functionality. Product setup and payment gateway integration are quoted separately.</span>
+                                </li>
+                                <li class="flex items-start text-gray-300">
+                                    <svg class="w-5 h-5 text-green-400 mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    <span><strong>Up to 10 Pages:</strong> A comprehensive website to fully detail your business and offerings.</span>
+                                </li>
+                                <li class="flex items-start text-gray-300">
+                                    <svg class="w-5 h-5 text-green-400 mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    <span><strong>3 rounds of revisions:</strong> We collaborate with you to perfect every aspect of the design.</span>
+                                </li>
+                            </ul>
+                            <div class="mt-auto">
+                                <a href="contact.html?plan=pro" class="w-full inline-flex justify-center py-3 px-6 border border-transparent shadow-sm text-base font-medium rounded-md text-white btn-primary-glow transition duration-300">Choose Pro</a>
+                            </div>
+                        </div>
+
+                        <!-- Growth Plan -->
+                        <div class="pricing-card border border-gray-700 rounded-xl p-6 flex flex-col reveal-child" style="animation-delay: 0.4s;">
+                            <h3 class="text-2xl font-bold text-white mb-2">Growth</h3>
+                            <h4 class="text-3xl font-bold text-[var(--color-accent)] mb-2">€250+<span class="text-lg font-normal text-gray-400">/month</span></h4>
+                            <p class="text-gray-300 mb-2">(Custom pricing)</p>
+                            <p class="text-gray-300 mb-6"><strong>Best for:</strong> Scaling businesses that need ongoing development, strategic consulting, and dedicated digital partnership.</p>
+                            <ul class="space-y-3 flex-grow mb-6">
+                                <li class="flex items-start text-gray-300">
+                                    <svg class="w-5 h-5 text-green-400 mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    <span><strong>Custom Design & Development:</strong> Bespoke website design and development tailored to your specific business needs.</span>
+                                </li>
+                                <li class="flex items-start text-gray-300">
+                                    <svg class="w-5 h-5 text-green-400 mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    <span><strong>Comprehensive Service Partnership:</strong> Ongoing development, strategic consulting, maintenance, and dedicated support.</span>
+                                </li>
+                                <li class="flex items-start text-gray-300">
+                                    <svg class="w-5 h-5 text-green-400 mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    <span><strong>Advanced Integrations:</strong> Custom API integrations, third-party services, and advanced functionality.</span>
+                                </li>
+                                <li class="flex items-start text-gray-300">
+                                    <svg class="w-5 h-5 text-green-400 mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    <span><strong>Dedicated Digital Partnership:</strong> A dedicated team member who understands your business and provides strategic guidance.</span>
+                                </li>
+                            </ul>
+                            <div class="mt-auto">
+                                <a href="contact.html?plan=growth" class="w-full inline-flex justify-center py-3 px-6 border border-transparent shadow-sm text-base font-medium rounded-md text-white bg-[var(--color-primary)] hover:bg-[var(--color-primary-600)] focus-ring transition duration-300">Get Custom Quote</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            </section>
+
+            <!-- Feature Comparison Table -->
+            <section class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 reveal-on-scroll">
+                <div class="max-w-7xl mx-auto">
+                    <div class="text-center mb-12">
+                        <h2 class="text-base font-semibold text-[var(--color-accent)] tracking-wide uppercase">Feature Comparison</h2>
+                        <p class="mt-2 text-3xl font-bold text-white tracking-tight sm:text-4xl">Compare All Plans</p>
+                        <p class="mt-4 text-lg text-[var(--color-muted)] max-w-2xl mx-auto">See exactly what's included in each plan to make the best choice for your business.</p>
+                    </div>
+                    
+                    <div class="comparison-table rounded-2xl overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead class="bg-[var(--color-surface)]">
+                                    <tr>
+                                        <th class="px-6 py-4 text-left text-sm font-semibold text-white">Features</th>
+                                        <th class="px-6 py-4 text-center text-sm font-semibold text-white">Starter</th>
+                                        <th class="px-6 py-4 text-center text-sm font-semibold text-white">Fast</th>
+                                        <th class="px-6 py-4 text-center text-sm font-semibold text-white bg-[var(--color-primary)]/20">Pro</th>
+                                        <th class="px-6 py-4 text-center text-sm font-semibold text-white">Growth</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-700">
+                                    <tr>
+                                        <td class="px-6 py-4 text-sm text-[var(--color-muted)]">Best For</td>
+                                        <td class="px-6 py-4 text-center text-sm text-[var(--color-muted)]">New Businesses</td>
+                                        <td class="px-6 py-4 text-center text-sm text-[var(--color-muted)]">Quick Launches</td>
+                                        <td class="px-6 py-4 text-center text-sm text-[var(--color-muted)] bg-[var(--color-primary)]/10">Established Brands</td>
+                                        <td class="px-6 py-4 text-center text-sm text-[var(--color-muted)]">Scaling Businesses</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 text-sm text-[var(--color-muted)]">Custom Design</td>
+                                        <td class="px-6 py-4 text-center"><span class="text-red-400">✗</span></td>
+                                        <td class="px-6 py-4 text-center"><span class="text-red-400">✗</span></td>
+                                        <td class="px-6 py-4 text-center bg-[var(--color-primary)]/10"><span class="text-green-400">✓</span></td>
+                                        <td class="px-6 py-4 text-center"><span class="text-green-400">✓</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 text-sm text-[var(--color-muted)]">Number of Pages</td>
+                                        <td class="px-6 py-4 text-center text-sm text-[var(--color-muted)]">Up to 3</td>
+                                        <td class="px-6 py-4 text-center text-sm text-[var(--color-muted)]">Up to 5</td>
+                                        <td class="px-6 py-4 text-center text-sm text-[var(--color-muted)] bg-[var(--color-primary)]/10">Up to 10</td>
+                                        <td class="px-6 py-4 text-center text-sm text-[var(--color-muted)]">Unlimited</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 text-sm text-[var(--color-muted)]">SEO Optimization</td>
+                                        <td class="px-6 py-4 text-center text-sm text-[var(--color-muted)]">Basic</td>
+                                        <td class="px-6 py-4 text-center text-sm text-[var(--color-muted)]">Advanced</td>
+                                        <td class="px-6 py-4 text-center text-sm text-[var(--color-muted)] bg-[var(--color-primary)]/10">Premium</td>
+                                        <td class="px-6 py-4 text-center text-sm text-[var(--color-muted)]">Enterprise-Level</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 text-sm text-[var(--color-muted)]">E-commerce Ready</td>
+                                        <td class="px-6 py-4 text-center"><span class="text-red-400">✗</span></td>
+                                        <td class="px-6 py-4 text-center"><span class="text-red-400">✗</span></td>
+                                        <td class="px-6 py-4 text-center bg-[var(--color-primary)]/10"><span class="text-green-400">✓</span></td>
+                                        <td class="px-6 py-4 text-center"><span class="text-green-400">✓</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 text-sm text-[var(--color-muted)]">Revisions</td>
+                                        <td class="px-6 py-4 text-center text-sm text-[var(--color-muted)]">2 rounds</td>
+                                        <td class="px-6 py-4 text-center text-sm text-[var(--color-muted)]">3 rounds</td>
+                                        <td class="px-6 py-4 text-center text-sm text-[var(--color-muted)] bg-[var(--color-primary)]/10">3 rounds</td>
+                                        <td class="px-6 py-4 text-center text-sm text-[var(--color-muted)]">Custom</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 text-sm text-[var(--color-muted)]">Delivery Time</td>
+                                        <td class="px-6 py-4 text-center text-sm text-[var(--color-muted)]">1-2 days</td>
+                                        <td class="px-6 py-4 text-center text-sm text-[var(--color-muted)]">1-2 weeks</td>
+                                        <td class="px-6 py-4 text-center text-sm text-[var(--color-muted)] bg-[var(--color-primary)]/10">4-6 weeks</td>
+                                        <td class="px-6 py-4 text-center text-sm text-[var(--color-muted)]">Custom</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 text-sm text-[var(--color-muted)]">Ongoing Support</td>
+                                        <td class="px-6 py-4 text-center"><span class="text-red-400">✗</span></td>
+                                        <td class="px-6 py-4 text-center"><span class="text-green-400">✓</span></td>
+                                        <td class="px-6 py-4 text-center bg-[var(--color-primary)]/10"><span class="text-green-400">✓</span></td>
+                                        <td class="px-6 py-4 text-center"><span class="text-green-400">✓</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pricing FAQ Section -->
+            <section class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 reveal-on-scroll">
+                <div class="max-w-4xl mx-auto">
+                    <div class="text-center mb-12">
+                        <h2 class="text-base font-semibold text-[var(--color-accent)] tracking-wide uppercase">Pricing FAQ</h2>
+                        <p class="mt-2 text-3xl font-bold text-white tracking-tight sm:text-4xl">Common Questions</p>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-[var(--color-surface)]/60 backdrop-blur-sm rounded-xl border border-white/10 overflow-hidden">
+                            <button class="faq-toggle w-full text-left p-6 hover:bg-white/5 transition-colors duration-200 flex justify-between items-center" onclick="toggleFAQ(this)">
+                                <h3 class="text-xl font-semibold text-white">What's included in the monthly plans?</h3>
+                                <svg class="faq-icon w-6 h-6 text-white transform transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                                <div class="p-6 pt-0">
+                                    <p class="text-[var(--color-muted)] leading-relaxed">The "Starter" plan is a hosting-only service where the monthly fee covers 100% hosting costs. The "Growth" plan is a comprehensive service partnership that includes ongoing development, strategic consulting, maintenance, and dedicated support - it's an additional service offering beyond just hosting. We retain ownership of websites during the minimum term (typically 12 months for the "Starter" plan). After the term is complete, ownership automatically transfers to you. You can also take ownership early by paying a one-time transfer fee.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-[var(--color-surface)]/60 backdrop-blur-sm rounded-xl border border-white/10 overflow-hidden">
+                            <button class="faq-toggle w-full text-left p-6 hover:bg-white/5 transition-colors duration-200 flex justify-between items-center" onclick="toggleFAQ(this)">
+                                <h3 class="text-xl font-semibold text-white">Are there any setup fees?</h3>
+                                <svg class="faq-icon w-6 h-6 text-white transform transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                                <div class="p-6 pt-0">
+                                    <p class="text-[var(--color-muted)] leading-relaxed">No. There are no setup fees for any of our plans. The price you see is the price you pay. We believe in transparent, straightforward pricing.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-[var(--color-surface)]/60 backdrop-blur-sm rounded-xl border border-white/10 overflow-hidden">
+                            <button class="faq-toggle w-full text-left p-6 hover:bg-white/5 transition-colors duration-200 flex justify-between items-center" onclick="toggleFAQ(this)">
+                                <h3 class="text-xl font-semibold text-white">What is your refund policy?</h3>
+                                <svg class="faq-icon w-6 h-6 text-white transform transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                                <div class="p-6 pt-0">
+                                    <p class="text-[var(--color-muted)] leading-relaxed">Deposits and upfront payments are non-refundable. This is because we allocate resources and schedule your project as soon as you sign up, and this fee covers those initial costs.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-[var(--color-surface)]/60 backdrop-blur-sm rounded-xl border border-white/10 overflow-hidden">
+                            <button class="faq-toggle w-full text-left p-6 hover:bg-white/5 transition-colors duration-200 flex justify-between items-center" onclick="toggleFAQ(this)">
+                                <h3 class="text-xl font-semibold text-white">What if I need something that isn't in a plan?</h3>
+                                <svg class="faq-icon w-6 h-6 text-white transform transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                                <div class="p-6 pt-0">
+                                    <p class="text-[var(--color-muted)] leading-relaxed">Our "Growth" plan is fully customizable, and we can create a tailored solution for any specific need. Contact us for a personalized quote to discuss your project.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Call to Action Section -->
+            <section class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 reveal-on-scroll">
+                <div class="max-w-4xl mx-auto text-center">
+
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-transparent">
+            <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 xl:grid-cols-3 xl:gap-6">
+                    <div class="space-y-6 xl:col-span-1">
+                        <a href="#" class="text-white text-3xl font-bold tracking-wider">Velio</a>
+                        <p class="text-gray-400 text-base">Fast websites, built in partnership.</p>
+                        <div class="flex space-x-4"><a href="#" class="text-gray-400 hover:text-white"><span class="sr-only">LinkedIn</span><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clip-rule="evenodd"/></svg></a><a href="#" class="text-gray-400 hover:text-white"><span class="sr-only">Twitter</span><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.71v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" /></svg></a></div>
+                    </div>
+                    <div class="mt-6 sm:mt-8 xl:mt-0 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 xl:col-span-2">
+                        <div><h3 class="text-sm font-semibold text-gray-200 tracking-wider uppercase">Quick Links</h3><ul class="mt-3 space-y-3"><li><a href="services.html" class="text-base text-gray-400 hover:text-white">Services</a></li><li><a href="pricing.html" class="text-base text-gray-400 hover:text-white">Pricing</a></li></ul></div>
+                <div><h3 class="text-sm font-semibold text-gray-200 tracking-wider uppercase">Legal</h3><ul class="mt-3 space-y-3"><li><a href="privacy-policy.html" class="text-base text-gray-400 hover:text-white">Privacy Policy & Terms</a></li></ul></div>
+                    </div>
+                </div>
+                <div class="mt-6 sm:mt-8 border-t border-gray-800 pt-4 sm:pt-6"><p class="text-base text-gray-400 text-center">&copy; <span id="copyright-year"></span> Velio. All rights reserved.</p></div>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Exit-Intent Modal -->
+    <div id="exit-intent-modal" class="exit-modal hidden fixed inset-0 bg-black bg-opacity-70 z-50 items-center justify-center p-4" style="opacity: 0;">
+        <div class="bg-[var(--color-surface)] rounded-lg shadow-xl p-4 max-w-md w-full text-center relative">
+            <button id="close-modal-btn" class="absolute top-4 right-4 text-gray-500 hover:text-white">&times;</button>
+            <h3 class="text-2xl font-bold text-white">Wait! Before you go...</h3>
+            <p class="mt-4 text-[var(--color-muted)]">Get a free, no-obligation Website Audit to discover how you can improve your leads and conversions.</p>
+            <a href="contact.html" class="mt-6 inline-block w-full btn-primary-glow text-white font-semibold py-4 px-8 rounded-lg text-lg transition duration-300 min-h-[44px]">Get My Free Audit</a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- 3D Particle Network Background ---
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('bg-canvas'), alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            camera.position.z = 300;
+
+            let particles, positions, lines, lineMaterial;
+            const particleCount = 100;
+            const maxDistance = 100;
+            let mouseX = 0, mouseY = 0;
+
+            function initParticles() {
+                particles = new THREE.BufferGeometry();
+                positions = new Float32Array(particleCount * 3);
+
+                for (let i = 0; i < particleCount; i++) {
+                    const x = Math.random() * 800 - 400;
+                    const y = Math.random() * 800 - 400;
+                    const z = Math.random() * 800 - 400;
+                    positions[i * 3] = x;
+                    positions[i * 3 + 1] = y;
+                    positions[i * 3 + 2] = z;
+                }
+                particles.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+                const particleMaterial = new THREE.PointsMaterial({ color: 0x8b5cf6, size: 2 });
+                const particleSystem = new THREE.Points(particles, particleMaterial);
+                scene.add(particleSystem);
+
+                lineMaterial = new THREE.LineBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.1 });
+                const lineGeometry = new THREE.BufferGeometry();
+                lines = new THREE.LineSegments(lineGeometry, lineMaterial);
+                scene.add(lines);
+            }
+
+            function animateParticles() {
+                requestAnimationFrame(animateParticles);
+                
+                const p = particles.attributes.position.array;
+                for (let i = 0; i < particleCount; i++) {
+                    p[i * 3 + 2] += 0.3;
+                    if (p[i * 3 + 2] > 400) {
+                        p[i * 3 + 2] = -400;
+                    }
+                }
+                particles.attributes.position.needsUpdate = true;
+
+                const linePositions = [];
+                for (let i = 0; i < particleCount; i++) {
+                    for (let j = i + 1; j < particleCount; j++) {
+                        const dx = p[i * 3] - p[j * 3];
+                        const dy = p[i * 3 + 1] - p[j * 3 + 1];
+                        const dz = p[i * 3 + 2] - p[j * 3 + 2];
+                        const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+
+                        if (dist < maxDistance) {
+                            linePositions.push(p[i * 3], p[i * 3 + 1], p[i * 3 + 2]);
+                            linePositions.push(p[j * 3], p[j * 3 + 1], p[j * 3 + 2]);
+                        }
+                    }
+                }
+                lines.geometry.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
+                
+                camera.position.x += (mouseX - camera.position.x) * 0.05;
+                camera.position.y += (-mouseY - camera.position.y) * 0.05;
+                camera.lookAt(scene.position);
+
+                renderer.render(scene, camera);
+            }
+
+            function onMouseMove(event) {
+                mouseX = (event.clientX - window.innerWidth / 2) / 5;
+                mouseY = (event.clientY - window.innerHeight / 2) / 5;
+            }
+            
+            document.addEventListener('mousemove', onMouseMove);
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+
+            initParticles();
+            animateParticles();
+
+            // --- Helper Functions ---
+            function trapFocus(container) {
+              const focusable = container.querySelectorAll('a, button, input, [tabindex]:not([tabindex="-1"])');
+              if (focusable.length === 0) return () => {};
+              const first = focusable[0], last = focusable[focusable.length - 1];
+              function handle(e){
+                if (e.key !== 'Tab') return;
+                if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+                else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+              }
+              container.addEventListener('keydown', handle);
+              return () => container.removeEventListener('keydown', handle);
+            }
+
+            let removeFocusTrap = () => {};
+
+            // --- Mobile Menu Toggle ---
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const hamburgerIcon = document.getElementById('hamburger-icon');
+            const closeIcon = document.getElementById('close-icon');
+            mobileMenuButton.addEventListener('click', () => {
+                const isExpanded = mobileMenuButton.getAttribute('aria-expanded') === 'true';
+                mobileMenuButton.setAttribute('aria-expanded', !isExpanded);
+                mobileMenu.classList.toggle('hidden');
+                hamburgerIcon.classList.toggle('hidden');
+                closeIcon.classList.toggle('hidden');
+
+                if (!isExpanded) {
+                    removeFocusTrap = trapFocus(mobileMenu);
+                } else {
+                    removeFocusTrap();
+                }
+            });
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    hamburgerIcon.classList.remove('hidden');
+                    closeIcon.classList.add('hidden');
+                    mobileMenuButton.setAttribute('aria-expanded', 'false');
+                    removeFocusTrap();
+                });
+            });
+
+            // --- Sticky Header with Enhanced Transparency ---
+            const header = document.getElementById('main-header');
+            let lastScrollY = window.scrollY;
+            window.addEventListener('scroll', () => {
+                const currentScrollY = window.scrollY;
+                if (currentScrollY > 100) {
+                    header.classList.add('sticky-header');
+                } else {
+                    header.classList.remove('sticky-header');
+                }
+                lastScrollY = currentScrollY;
+            });
+
+            // --- Dynamic Copyright Year ---
+            document.getElementById('copyright-year').textContent = new Date().getFullYear();
+
+            // --- FAQ Toggle Functionality ---
+            function toggleFAQ(button) {
+                const content = button.nextElementSibling;
+                const icon = button.querySelector('.faq-icon');
+                const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
+                
+                if (isOpen) {
+                    content.style.maxHeight = '0px';
+                    icon.style.transform = 'rotate(0deg)';
+                } else {
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                    icon.style.transform = 'rotate(180deg)';
+                }
+            }
+            
+            // Make toggleFAQ globally accessible
+            window.toggleFAQ = toggleFAQ;
+
+            // --- Scroll Animations ---
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal-on-scroll').forEach(el => {
+                observer.observe(el);
+            });
+
+            // --- Exit Intent Modal ---
+            let exitIntentShown = false;
+            const exitModal = document.getElementById('exit-intent-modal');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+
+            function showExitModal() {
+                if (!exitIntentShown) {
+                    exitIntentShown = true;
+                    exitModal.classList.remove('hidden');
+                    exitModal.classList.add('flex');
+                    exitModal.style.opacity = '1';
+                    removeFocusTrap = trapFocus(exitModal);
+                }
+            }
+
+            function hideExitModal() {
+                exitModal.classList.add('hidden');
+                exitModal.classList.remove('flex');
+                exitModal.style.opacity = '0';
+                removeFocusTrap();
+            }
+
+            document.addEventListener('mouseleave', (e) => {
+                if (e.clientY <= 0) {
+                    showExitModal();
+                }
+            });
+
+            closeModalBtn.addEventListener('click', hideExitModal);
+            exitModal.addEventListener('click', (e) => {
+                if (e.target === exitModal) {
+                    hideExitModal();
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !exitModal.classList.contains('hidden')) {
+                    hideExitModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

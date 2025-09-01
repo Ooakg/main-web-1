@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Primary Meta Tags -->
+    <title>WM Digital — Web Design, Development & SEO That Converts</title>
+    <meta name="description" content="WM Digital builds high-performance websites and SaaS platforms for businesses. Design, development & SEO focused on growth. Get a free 30‑minute strategy call." />
+    <link rel="canonical" href="https://yourdomain.com/" />
+
+    <!-- Performance Preconnects -->
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" as="style">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://yourdomain.com/" />
+    <meta property="og:title" content="WM Digital — Web Design, Development & SEO That Converts" />
+    <meta property="og:description" content="Design, development and SEO to grow your business. Book a free 30‑minute strategy call." />
+    <meta property="og:image" content="https://placehold.co/1200x630/0f1724/ffffff?text=WM+Digital" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://yourdomain.com/" />
+    <meta property="twitter:title" content="WM Digital — Web Design, Development & SEO That Converts" />
+    <meta property="twitter:description" content="Design, development and SEO to grow your business. Book a free 30‑minute strategy call." />
+    <meta property="twitter:image" content="https://placehold.co/1200x630/0f1724/ffffff?text=WM+Digital" />
+
+    <!-- Production-ready CSS (replaces Tailwind CDN) -->
+    <!-- <link rel="stylesheet" href="/dist/styles.css"> -->
+    <!-- Using CDN for demonstration purposes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- JSON-LD Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "WM Digital",
+      "url": "https://yourdomain.com",
+      "logo": "https://yourdomain.com/images/logo.png",
+      "sameAs": ["https://www.linkedin.com/company/your","https://twitter.com/your"],
+      "contactPoint": [{
+        "@type": "ContactPoint",
+        "telephone": "+32-499-123-456",
+        "contactType": "customer service",
+        "areaServed": "BE",
+        "email": "hello@wmdigital.com"
+      }]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context":"https://schema.org",
+      "@type":"LocalBusiness",
+      "name":"WM Digital",
+      "image":"https://yourdomain.com/images/og-home.jpg",
+      "telephone":"+32 499 123 456",
+      "email":"hello@wmdigital.com",
+      "address":{"@type":"PostalAddress","addressLocality":"Antwerp","addressCountry":"BE"},
+      "url":"https://yourdomain.com",
+      "priceRange":"€€"
+    }
+    </script>
+    <script type="application/ld+json" id="faq-schema">
+    {
+        "@context":"https://schema.org",
+        "@type":"FAQPage",
+        "mainEntity":[]
+    }
+    </script>
+    
+    <!-- Google Tag Manager -->
+    <script>
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-XXXX');</script>
+    <!-- End GTM -->
+
+    <!-- reCAPTCHA v3: Replace YOUR_SITE_KEY with your actual key -->
+    <script src="https://www.google.com/recaptcha/api.js?render=YOUR_SITE_KEY"></script>
+
+    <!-- Three.js for 3D background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <style>
+        :root {
+            --color-bg: #0b0f1a;
+            --color-surface: #0f1724;
+            --color-primary: #8b5cf6; /* Brighter Purple */
+            --color-primary-600: #7c3aed;
+            --color-accent: #22d3ee; /* Bright Cyan */
+            --color-muted: #cbd5e1; /* Increased contrast */
+            --color-white: #ffffff;
+            --radius-lg: 1rem;
+            --shadow-soft: 0 6px 24px rgba(12, 18, 31, .45);
+        }
+        html { scroll-behavior: smooth; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--color-bg);
+            color: var(--color-muted);
+        }
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        /* Edge lighting effect */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            box-shadow: inset 0 0 150px 50px rgba(34, 211, 238, 0.1);
+            pointer-events: none;
+            z-index: 100;
+        }
+        .sticky-header { 
+            position: sticky; 
+            top: 0; 
+            z-index: 50; 
+            background-color: rgba(11, 15, 26, 0.8); 
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .focus-ring {
+            outline: 2px solid transparent;
+            outline-offset: 2px;
+        }
+        .focus-ring:focus-visible {
+            outline-color: var(--color-accent);
+        }
+        .btn-primary-glow {
+            background-image: linear-gradient(to right, var(--color-primary), var(--color-accent));
+            box-shadow: 0 0 15px 0 rgba(124, 58, 237, 0.5), 0 0 15px 0 rgba(34, 211, 238, 0.5);
+        }
+        .btn-primary-glow:hover {
+            box-shadow: 0 0 25px 0 rgba(124, 58, 237, 0.7), 0 0 25px 0 rgba(34, 211, 238, 0.7);
+        }
+        .exit-modal {
+            transition: opacity 0.3s ease-in-out;
+        }
+        /* Scroll Animation Styles */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s cubic-bezier(0.175, 0.885, 0.32, 1.275), transform 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .reveal-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Staggered animation for card children */
+        .reveal-on-scroll.is-visible .reveal-child {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* Background styles removed */
+        /* FAQ Styles */
+        .faq-answer {
+            transition: opacity 0.3s ease-in-out;
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <canvas id="bg-canvas"></canvas>
+    <!-- GTM (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXX" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End GTM (noscript) -->
+
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:top-4 focus:left-4 focus:px-4 focus:py-2 focus:bg-white focus:text-black rounded-lg">Skip to main content</a>
+
+    <!-- Main Container -->
+    <div class="max-w-6xl mx-auto bg-transparent shadow-2xl rounded-b-xl overflow-hidden">
+
+        <!-- Header -->
+        <header id="main-header" class="fixed top-0 left-0 right-0 z-50 bg-gray-900/20 backdrop-blur-md border-b border-white/10 transition-all duration-300">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-20"> 
+                     <div class="flex-shrink-0">
+                         <a href="index.html" class="flex items-center space-x-2 text-white text-2xl font-bold tracking-wider focus-ring rounded group">
+                             <div class="w-8 h-8 bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-accent)] rounded-lg flex items-center justify-center transform group-hover:scale-110 transition-transform duration-300">
+                                 <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                 </svg>
+                             </div>
+                             <span class="bg-gradient-to-r from-white to-[var(--color-accent)] bg-clip-text text-transparent">Velio</span>
+                         </a>
+                     </div> 
+                     <nav role="navigation" class="hidden md:block"> 
+                         <div class="ml-10 flex items-center space-x-4"> 
+                             <a href="index.html" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium focus-ring">Home</a> 
+                             <a href="services.html" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium focus-ring">Services</a> 
+                             <a href="pricing.html" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium focus-ring">Pricing</a> 
+                             <a href="contact.html" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium focus-ring">Contact</a> 
+                         </div> 
+                     </nav> 
+                     <div class="hidden md:block"> 
+                          <a href="contact.html" class="inline-flex items-center px-5 py-3 rounded-lg font-semibold shadow-md transition-transform transform hover:-translate-y-0.5 focus-ring text-white btn-primary-glow"> 
+                             Get a free call 
+                         </a> 
+                     </div> 
+                     <div class="-mr-2 flex md:hidden"> 
+                         <button type="button" id="mobile-menu-button" class="bg-gray-800 bg-opacity-50 inline-flex items-center justify-center p-3 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus-ring min-h-[44px] min-w-[44px]" aria-controls="mobile-menu" aria-expanded="false"> 
+                             <span class="sr-only">Open main menu</span> 
+                             <svg id="hamburger-icon" class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg> 
+                             <svg id="close-icon" class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg> 
+                         </button> 
+                     </div> 
+                 </div>
+            </div>
+            <div role="dialog" aria-modal="true" class="md:hidden hidden" id="mobile-menu">
+                <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-gray-900/95 backdrop-blur-lg rounded-b-lg border-t border-white/10">
+                    <a href="index.html" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-3 rounded-md text-base font-medium min-h-[44px] flex items-center">Home</a>
+                    <a href="services.html" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-3 rounded-md text-base font-medium min-h-[44px] flex items-center">Services</a>
+                    <a href="pricing.html" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-3 rounded-md text-base font-medium min-h-[44px] flex items-center">Pricing</a>
+                    <a href="contact.html" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-3 rounded-md text-base font-medium min-h-[44px] flex items-center">Contact</a>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content">
+            <!-- Hero Section -->
+            <section class="relative">
+                <div class="relative max-w-4xl mx-auto flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-24 sm:pt-32 lg:pt-40 pb-12 sm:pb-16 lg:pb-20">
+                    <div class="text-center">
+                        <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-tight">We don't just make websites.<br><span class="text-gradient">We make better websites.</span></h1>
+                        <p class="mt-4 max-w-2xl mx-auto text-base sm:text-lg md:text-xl text-[var(--color-muted)] leading-relaxed">Next-gen performance, clean design, and real results — built for your business.</p>
+                        
+
+                        
+                        <div class="mt-8 flex flex-col sm:flex-row sm:justify-center gap-4">
+                            <a href="pricing.html" class="inline-block btn-primary-glow text-white font-semibold py-3 px-8 rounded-lg text-lg transition duration-300 focus-ring transform hover:scale-105">book a free call</a>
+                            <a href="#approach" class="inline-block bg-gray-700 bg-opacity-50 text-white font-semibold py-3 px-8 rounded-lg text-lg hover:bg-gray-600 transition duration-300 focus-ring">how do we work</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+
+            <!-- About Section -->
+            <section id="about" class="py-4 sm:py-6 lg:py-8 px-4 sm:px-6 lg:px-8 reveal-on-scroll is-visible mb-8 sm:mb-12 lg:mb-16">
+                <div class="max-w-4xl mx-auto">
+                    <div class="text-center mb-8">
+                        <h2 class="text-base font-semibold text-[var(--color-accent)] tracking-wide uppercase">Our Story</h2>
+                        <p class="mt-2 text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-white tracking-tight leading-tight">Two founders, one passion: <span class="text-gradient">helping your business grow</span></p>
+                    </div>
+                    
+                    <div class="flex flex-col items-center text-center gap-6 mb-6 lg:mb-10">
+                        <div>
+                            <p class="text-[var(--color-muted)] mb-6 text-lg leading-relaxed">Velio: Go from "what if" to "what's next."</p>
+                            <p class="text-[var(--color-muted)] mb-6 text-lg leading-relaxed">Velio exists because too many businesses miss out on clients—and we're here to fix that. We help small and growing companies reach their full potential.</p>
+                            <h3 class="text-2xl font-bold mb-4">Why work with us?</h3>
+                            <ul class="text-[var(--color-muted)] mb-6 text-lg leading-relaxed space-y-2">
+                                <li>• Direct access to the owners – no middlemen.</li>
+                                <li>• Faster decisions. Faster results. Around-the-clock support</li>
+                                <li>• Your business gets the attention it deserves.</li>
+                            </ul>
+                            <p class="text-[var(--color-muted)] text-lg leading-relaxed font-semibold">Skip the delays. Work straight with Velio.</p>
+                        </div>
+                        <div class="relative max-w-md mx-auto">
+                            <img src="https://placehold.co/600x400/0f1724/8b5cf6?text=Velio+Founders" alt="Zakaria and Baran, Velio founders" class="rounded-lg shadow-2xl w-full h-auto" loading="lazy">
+                            <div class="absolute -bottom-6 -right-6 bg-[var(--color-primary)] text-white p-4 rounded-lg shadow-lg">
+                                <div class="text-2xl font-bold">Fast</div>
+                                <div class="text-sm">Websites</div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <div class="text-center mb-8">
+                        <h2 class="text-base font-semibold text-[var(--color-accent)] tracking-wide uppercase">Meet the Founders</h2>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                        <div class="text-center reveal-child p-6 rounded-xl" style="animation-delay: 0.1s;">
+                            <img src="https://placehold.co/200x200/334155/e2e8f0?text=Z" alt="Zakaria" class="w-24 h-24 rounded-full mx-auto mb-4 flex-shrink-0" loading="lazy">
+                            <h4 class="text-2xl font-semibold text-white mb-2">Zakaria – Co-Founder</h4>
+                            <p class="text-[var(--color-muted)] leading-relaxed">Zakaria is dedicated to project delivery and client success. With a focus on building clean, efficient websites, he ensures every project is carefully managed and delivered on time.</p>
+                        </div>
+                        <div class="text-center reveal-child p-6 rounded-xl" style="animation-delay: 0.2s;">
+                            <img src="https://placehold.co/200x200/334155/e2e8f0?text=B" alt="Baran" class="w-24 h-24 rounded-full mx-auto mb-4 flex-shrink-0" loading="lazy">
+                            <h4 class="text-2xl font-semibold text-white mb-2">Baran – Co-Founder</h4>
+                            <p class="text-[var(--color-muted)] leading-relaxed">Hi, I'm Baran. I'm passionate about helping businesses bring their vision to life by creating unique, high-value websites that are not only beautifully designed but also built to attract more clients.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Process/How We Work Section -->
+            <section id="process" class="py-4 sm:py-6 lg:py-8 px-4 sm:px-6 lg:px-8 reveal-on-scroll mb-8 sm:mb-12 lg:mb-16">
+                <div class="max-w-4xl mx-auto">
+                    <div class="text-center mb-8">
+                        <h2 class="text-base font-semibold text-[var(--color-accent)] tracking-wide uppercase">Our 5-Step Process</h2>
+                        <p class="mt-4 text-[var(--color-muted)] max-w-2xl mx-auto">A clear, collaborative path to your new website—delivered on time.</p>
+                    </div>
+
+                    <div class="relative">
+                        <!-- Process Timeline -->
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-[var(--color-primary)] to-[var(--color-accent)] hidden lg:block"></div>
+                        
+                        <div class="space-y-12">
+                            <!-- Step 1 - Right Side -->
+                            <div class="lg:grid lg:grid-cols-2 lg:gap-8 lg:items-center reveal-child" style="animation-delay: 0.1s;">
+                                <div class="hidden lg:flex justify-end pr-8">
+                                    <div class="flex items-center justify-center w-12 h-12 bg-[var(--color-primary)] text-white rounded-full font-bold text-lg relative z-10">1</div>
+                                </div>
+                                <div class="text-center lg:text-left lg:pl-8">
+                                    <div class="inline-flex lg:hidden items-center justify-center w-12 h-12 bg-[var(--color-primary)] text-white rounded-full font-bold text-lg mb-4 mx-auto">1</div>
+                                    <h3 class="text-2xl font-bold text-white mb-4">1. Discovery</h3>
+                                    <p class="text-[var(--color-muted)] max-w-md lg:max-w-none mx-auto lg:mx-0">We start by learning about your business, your customers, and your goals. This helps us create a focused, actionable plan.</p>
+                                </div>
+                            </div>
+
+                            <!-- Step 2 - Left Side -->
+                            <div class="lg:grid lg:grid-cols-2 lg:gap-8 lg:items-center reveal-child" style="animation-delay: 0.2s;">
+                                <div class="text-center lg:text-right lg:pr-8">
+                                    <div class="inline-flex lg:hidden items-center justify-center w-12 h-12 bg-[var(--color-primary)] text-white rounded-full font-bold text-lg mb-4 mx-auto">2</div>
+                                    <h3 class="text-2xl font-bold text-white mb-4">2. Design</h3>
+                                    <p class="text-[var(--color-muted)] max-w-md lg:max-w-none mx-auto lg:mx-0">We craft wireframes and visual designs so you can see exactly how your site will look and feel.</p>
+                                </div>
+                                <div class="hidden lg:flex justify-start pl-8">
+                                    <div class="flex items-center justify-center w-12 h-12 bg-[var(--color-primary)] text-white rounded-full font-bold text-lg relative z-10">2</div>
+                                </div>
+                            </div>
+
+                            <!-- Step 3 - Right Side -->
+                            <div class="lg:grid lg:grid-cols-2 lg:gap-8 lg:items-center reveal-child" style="animation-delay: 0.3s;">
+                                <div class="hidden lg:flex justify-end pr-8">
+                                    <div class="flex items-center justify-center w-12 h-12 bg-[var(--color-primary)] text-white rounded-full font-bold text-lg relative z-10">3</div>
+                                </div>
+                                <div class="text-center lg:text-left lg:pl-8">
+                                    <div class="inline-flex lg:hidden items-center justify-center w-12 h-12 bg-[var(--color-primary)] text-white rounded-full font-bold text-lg mb-4 mx-auto">3</div>
+                                    <h3 class="text-2xl font-bold text-white mb-4">3. Development</h3>
+                                    <p class="text-[var(--color-muted)] max-w-md lg:max-w-none mx-auto lg:mx-0">We bring your designs to life with clean, fast code, making sure your site works flawlessly on every device.</p>
+                                </div>
+                            </div>
+
+                            <!-- Step 4 - Left Side -->
+                            <div class="lg:grid lg:grid-cols-2 lg:gap-8 lg:items-center reveal-child" style="animation-delay: 0.4s;">
+                                <div class="text-center lg:text-right lg:pr-8">
+                                    <div class="inline-flex lg:hidden items-center justify-center w-12 h-12 bg-[var(--color-primary)] text-white rounded-full font-bold text-lg mb-4 mx-auto">4</div>
+                                    <h3 class="text-2xl font-bold text-white mb-4">4. Testing</h3>
+                                    <p class="text-[var(--color-muted)] max-w-md lg:max-w-none mx-auto lg:mx-0">Every page, link, and button is rigorously tested to ensure your website is perfect before launch.</p>
+                                </div>
+                                <div class="hidden lg:flex justify-start pl-8">
+                                    <div class="flex items-center justify-center w-12 h-12 bg-[var(--color-primary)] text-white rounded-full font-bold text-lg relative z-10">4</div>
+                                </div>
+                            </div>
+
+                            <!-- Step 5 - Right Side -->
+                            <div class="lg:grid lg:grid-cols-2 lg:gap-8 lg:items-center reveal-child" style="animation-delay: 0.5s;">
+                                <div class="hidden lg:flex justify-end pr-8">
+                                    <div class="flex items-center justify-center w-12 h-12 bg-[var(--color-primary)] text-white rounded-full font-bold text-lg relative z-10">5</div>
+                                </div>
+                                <div class="text-center lg:text-left lg:pl-8">
+                                    <div class="inline-flex lg:hidden items-center justify-center w-12 h-12 bg-[var(--color-primary)] text-white rounded-full font-bold text-lg mb-4 mx-auto">5</div>
+                                    <h3 class="text-2xl font-bold text-white mb-4">5. Launch</h3>
+                                    <p class="text-[var(--color-muted)] max-w-md lg:max-w-none mx-auto lg:mx-0">We handle the full launch process for a smooth start.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 text-center">
+                        <div class="rounded-xl p-3 max-w-4xl mx-auto">
+                            <h3 class="text-xl font-bold text-white mb-3">Project Timeline</h3>
+        <div class="text-3xl font-bold text-[var(--color-accent)] mb-3">1–2 weeks</div>
+                            <p class="text-[var(--color-muted)]">Most projects are completed in 1–2 weeks from discovery to launch. Larger or more complex projects may require additional time.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+
+            <!-- Velio Advantage Section -->
+            <section id="velio-advantage" class="py-6 sm:py-8 px-4 sm:px-6 lg:px-8 reveal-on-scroll">
+                <div class="max-w-6xl mx-auto">
+                    <div class="text-center mb-12">
+                        <h2 class="text-3xl font-bold text-white tracking-tight sm:text-4xl mb-4">The Velio Advantage</h2>
+                        <p class="text-[var(--color-muted)] max-w-3xl mx-auto">What makes us different? We combine speed, collaboration, and creativity to deliver websites that truly work for your business.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <!-- Work directly with founders -->
+                        <div class="text-center reveal-child" style="animation-delay: 0.1s;">
+                            <div class="rounded-xl p-6 h-full">
+                                <div class="w-16 h-16 mx-auto mb-6 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg flex items-center justify-center">
+                                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="text-xl font-semibold text-white mb-4">Direct access to the founders</h3>
+                                <p class="text-[var(--color-muted)] leading-relaxed">No middlemen. Just clear communication.</p>
+                            </div>
+                        </div>
+
+                        <!-- Lightning-fast websites -->
+                        <div class="text-center reveal-child" style="animation-delay: 0.2s;">
+                            <div class="rounded-xl p-6 h-full">
+                                <div class="w-16 h-16 mx-auto mb-6 bg-gradient-to-br from-green-500 to-green-600 rounded-lg flex items-center justify-center">
+                                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="text-xl font-semibold text-white mb-4">Lightning-fast websites</h3>
+                                <p class="text-[var(--color-muted)] leading-relaxed">Built to rank, built to convert.</p>
+                            </div>
+                        </div>
+
+                        <!-- Flexible pricing -->
+                        <div class="text-center reveal-child" style="animation-delay: 0.3s;">
+                            <div class="rounded-xl p-6 h-full">
+                                <div class="w-16 h-16 mx-auto mb-6 bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg flex items-center justify-center">
+                                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="text-xl font-semibold text-white mb-4">Flexible pricing</h3>
+                                <p class="text-[var(--color-muted)] leading-relaxed">Start small, grow big.</p>
+                            </div>
+                        </div>
+
+                        <!-- Trusted by businesses -->
+                        <div class="text-center reveal-child" style="animation-delay: 0.4s;">
+                            <div class="rounded-xl p-6 h-full">
+                                <div class="w-16 h-16 mx-auto mb-6 bg-gradient-to-br from-orange-500 to-orange-600 rounded-lg flex items-center justify-center">
+                                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="text-xl font-semibold text-white mb-4">Trusted by businesses</h3>
+                                <p class="text-[var(--color-muted)] leading-relaxed">Proudly working with companies across Belgium.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            
+            <div class="bg-transparent space-y-4 md:space-y-6">
+                <!-- Services Section -->
+                <section id="services" class="py-6 sm:py-8 px-4 sm:px-6 lg:px-8 reveal-on-scroll mb-16">
+                    <div class="text-center mb-8">
+                        <h2 class="text-base font-semibold text-[var(--color-accent)] tracking-wide uppercase">Our Services</h2>
+                        <p class="mt-2 text-3xl font-bold text-white tracking-tight sm:text-4xl">What We Do</p>
+                    </div>
+                    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Web Design -->
+                        <div class="p-4 rounded-xl shadow-[var(--shadow-soft)] transition transform hover:-translate-y-2 reveal-child" style="animation-delay: 0.1s;">
+                            <div class="flex-shrink-0 mb-4"><svg class="h-8 w-8 text-[var(--color-accent)]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg></div>
+                            <h3 class="text-xl font-bold text-white">Web Design</h3>
+                            <ul class="mt-4 space-y-2 text-sm list-disc list-inside">
+                                <li>Designed for your ideal customer</li>
+                                <li>Mobile-first &amp; creative</li>
+                                <li>Fast &amp; SEO-ready</li>
+                            </ul>
+                            <p class="mt-4 text-xs font-semibold text-[var(--color-accent)]">Goal: Increase Leads</p>
+                        </div>
+                        <!-- Development -->
+                        <div class="p-4 rounded-xl shadow-[var(--shadow-soft)] transition transform hover:-translate-y-2 reveal-child" style="animation-delay: 0.2s;">
+                            <div class="flex-shrink-0 mb-4"><svg class="h-8 w-8 text-[var(--color-accent)]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg></div>
+                            <h3 class="text-xl font-bold text-white">Development</h3>
+                            <ul class="mt-4 space-y-2 text-sm list-disc list-inside">
+                                <li>Custom web applications</li>
+                                <li>Modern CMS integration</li>
+                                <li>E-commerce solutions</li>
+                            </ul>
+                            <p class="mt-4 text-xs font-semibold text-[var(--color-accent)]">Goal: Improve User Experience</p>
+                        </div>
+                        <!-- SEO -->
+                        <div class="p-4 rounded-xl shadow-[var(--shadow-soft)] transition transform hover:-translate-y-2 reveal-child" style="animation-delay: 0.3s;">
+                            <div class="flex-shrink-0 mb-4"><svg class="h-8 w-8 text-[var(--color-accent)]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg></div>
+                            <h3 class="text-xl font-bold text-white">SEO</h3>
+                            <ul class="mt-4 space-y-2 text-sm list-disc list-inside">
+                                <li>Technical SEO audits</li>
+                                <li>On-page optimization</li>
+                                <li>Content strategy</li>
+                            </ul>
+                            <p class="mt-4 text-xs font-semibold text-[var(--color-accent)]">Goal: Boost Organic Traffic</p>
+                        </div>
+                    </div>
+                </section>
+
+
+                
+                <!-- Plans Section -->
+                <section id="pricing" class="py-6 sm:py-8 px-4 sm:px-6 lg:px-8 reveal-on-scroll mb-16">
+                    <div class="text-center mb-8">
+                        <h2 class="text-base font-semibold text-[var(--color-accent)] tracking-wide uppercase">Plans</h2>
+                        <p class="mt-2 text-3xl font-bold text-white tracking-tight sm:text-4xl">Choose Your Perfect Plan</p>
+                    </div>
+                    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Starter Plan -->
+                        <div class="border border-gray-700 rounded-xl p-6 flex flex-col reveal-child" style="animation-delay: 0.1s;">
+                            <h3 class="text-2xl font-bold text-white mb-2">Starter</h3>
+                            <h4 class="text-lg font-semibold text-[var(--color-accent)] mb-4">€150/month</h4>
+                            <p class="text-gray-300 mb-6">12-month minimum</p>
+                            <ul class="space-y-3 flex-grow">
+                                <li class="flex items-center text-gray-300">
+                                    <svg class="w-5 h-5 text-green-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Fast, mobile-friendly website (template-based)
+                                </li>
+                                <li class="flex items-center text-gray-300">
+                                    <svg class="w-5 h-5 text-green-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Hosting included (no hidden costs)
+                                </li>
+                                <li class="flex items-center text-gray-300">
+                                    <svg class="w-5 h-5 text-green-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    SEO-ready from day one
+                                </li>
+                                <li class="flex items-center text-gray-300">
+                                    <svg class="w-5 h-5 text-green-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Security &amp; updates handled by us
+                                </li>
+                            </ul>
+                            <div class="mt-6">
+                                <a href="pricing.html" class="w-full inline-flex justify-center py-3 px-6 border border-transparent shadow-sm text-base font-medium rounded-md text-white bg-[var(--color-primary)] hover:bg-[var(--color-primary-600)] focus-ring">Claim Starter Now</a>
+                            </div>
+                        </div>
+                        <!-- Fast Plan -->
+                        <div class="border border-gray-700 rounded-xl p-6 flex flex-col reveal-child" style="animation-delay: 0.2s;">
+                            <h3 class="text-2xl font-bold text-white mb-2">Fast</h3>
+                            <h4 class="text-lg font-semibold text-[var(--color-accent)] mb-4">€1,500</h4>
+                            <p class="text-gray-300 mb-6">One-time payment</p>
+                            <ul class="space-y-3 flex-grow">
+                                <li class="flex items-center text-gray-300">
+                                    <svg class="w-5 h-5 text-green-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Website built from our high-performing templates
+                                </li>
+                                <li class="flex items-center text-gray-300">
+                                    <svg class="w-5 h-5 text-green-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Hosting handled by us (optional)
+                                </li>
+                                <li class="flex items-center text-gray-300">
+                                    <svg class="w-5 h-5 text-green-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    SEO setup included
+                                </li>
+                                <li class="flex items-center text-gray-300">
+                                    <svg class="w-5 h-5 text-green-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    30 days support
+                                </li>
+                            </ul>
+                            <div class="mt-6">
+                                <a href="pricing.html" class="w-full inline-flex justify-center py-3 px-6 border border-transparent shadow-sm text-base font-medium rounded-md text-white bg-[var(--color-primary)] hover:bg-[var(--color-primary-600)] focus-ring">Launch Fast Now</a>
+                            </div>
+                        </div>
+                        <!-- Pro Plan -->
+                        <div class="border-2 border-[var(--color-primary)] rounded-xl p-6 flex flex-col relative shadow-2xl shadow-purple-900/20 scale-105 reveal-child" style="animation-delay: 0.3s;">
+                            <div class="absolute top-0 -translate-y-1/2 left-1/2 -translate-x-1/2 px-3 py-1 text-sm font-semibold text-white bg-[var(--color-primary)] rounded-full">Most Popular</div>
+                            <h3 class="text-2xl font-bold text-white mb-2">Pro</h3>
+                            <h4 class="text-lg font-semibold text-[var(--color-accent)] mb-4">€3,000</h4>
+                            <p class="text-gray-300 mb-6">One-time payment</p>
+                            <ul class="space-y-3 flex-grow">
+                                <li class="flex items-center text-gray-300">
+                                    <svg class="w-5 h-5 text-green-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Premium, high-performance design (template + advanced polish)
+                                </li>
+                                <li class="flex items-center text-gray-300">
+                                    <svg class="w-5 h-5 text-green-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Conversion-focused landing pages
+                                </li>
+                                <li class="flex items-center text-gray-300">
+                                    <svg class="w-5 h-5 text-green-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    SEO + analytics setup
+                                </li>
+                                <li class="flex items-center text-gray-300">
+                                    <svg class="w-5 h-5 text-green-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Hosting + maintenance included
+                                </li>
+                                <li class="flex items-center text-gray-300">
+                                    <svg class="w-5 h-5 text-green-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Priority support
+                                </li>
+                            </ul>
+                            <div class="mt-6">
+                                <a href="pricing.html" class="w-full inline-flex justify-center py-3 px-6 border border-transparent shadow-sm text-base font-medium rounded-md text-white btn-primary-glow focus-ring">Go Pro Today</a>
+                            </div>
+                        </div>
+                        <!-- Growth Plan -->
+                        <div class="border border-gray-700 rounded-xl p-6 flex flex-col reveal-child" style="animation-delay: 0.4s;">
+                            <h3 class="text-2xl font-bold text-white mb-2">Growth</h3>
+                            <h4 class="text-lg font-semibold text-[var(--color-accent)] mb-4">From €250/month</h4>
+                            <p class="text-gray-300 mb-6">Custom pricing</p>
+                            <ul class="space-y-3 flex-grow">
+                                <li class="flex items-center text-gray-300">
+                                    <svg class="w-5 h-5 text-green-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Bespoke, fully custom design (not template)
+                                </li>
+                                <li class="flex items-center text-gray-300">
+                                    <svg class="w-5 h-5 text-green-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    High-performance SEO &amp; analytics
+                                </li>
+                                <li class="flex items-center text-gray-300">
+                                    <svg class="w-5 h-5 text-green-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Hosting, maintenance, monitoring included
+                                </li>
+                                <li class="flex items-center text-gray-300">
+                                    <svg class="w-5 h-5 text-green-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Ongoing support &amp; scaling
+                                </li>
+                            </ul>
+                            <div class="mt-6">
+                                <a href="pricing.html" class="w-full inline-flex justify-center py-3 px-6 border border-transparent shadow-sm text-base font-medium rounded-md text-white bg-[var(--color-primary)] hover:bg-[var(--color-primary-600)] focus-ring">Scale with Growth</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Urgency & Scarcity -->
+                    <div class="text-center mt-8">
+                        <p class="text-yellow-400 font-semibold">⚠️ Limited spots — we only onboard a few new clients each month.</p>
+                    </div>
+                </section>
+
+
+
+                <!-- FAQ Section -->
+                <section id="faq" class="py-6 sm:py-8 px-4 sm:px-6 lg:px-8 reveal-on-scroll">
+                    <div class="text-center mb-8">
+                        <h2 class="text-base font-semibold text-[var(--color-accent)] tracking-wide uppercase">FAQ</h2>
+                        <p class="mt-2 text-2xl font-bold text-white tracking-tight sm:text-3xl md:text-4xl">Frequently Asked Questions</p>
+                    </div>
+                    <div class="max-w-4xl mx-auto space-y-4" id="faq-container">
+                        <!-- FAQ items will be injected here by JS -->
+                    </div>
+                </section>
+
+
+
+                <!-- Contact Section -->
+                <section id="contact" class="py-6 sm:py-8 px-4 sm:px-6 lg:px-8 reveal-on-scroll">
+                    <div class="max-w-4xl mx-auto text-center">
+                        <h2 class="text-3xl font-bold text-white">Ready to Get More Customers?</h2>
+                        <p class="mt-4 text-[var(--color-muted)]">Book your free strategy call — no hard sell, just clear advice.</p>
+                    </div>
+                    <div class="max-w-4xl mx-auto mt-12">
+                        <form id="contact-form" class="grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:gap-x-8">
+                            <input type="hidden" name="utm_source" id="utm_source"><input type="hidden" name="utm_medium" id="utm_medium"><input type="hidden" name="utm_campaign" id="utm_campaign"><input type="hidden" name="landing_page" id="landing_page"><input type="hidden" name="gclid" id="gclid">
+                            <div class="sm:col-span-2">
+                                <label for="name" class="block text-sm font-medium text-gray-300 mb-2">Name</label>
+                                <input type="text" name="name" id="name" required class="mt-1 py-4 px-4 block w-full shadow-sm rounded-md bg-[#071124] border border-transparent focus:border-[var(--color-primary-600)] focus:ring-2 focus:ring-[var(--color-primary-600)] min-h-[48px] text-base" autocomplete="name">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Email</label>
+                                <input id="email" name="email" type="email" required class="mt-1 py-4 px-4 block w-full shadow-sm rounded-md bg-[#071124] border border-transparent focus:border-[var(--color-primary-600)] focus:ring-2 focus:ring-[var(--color-primary-600)] min-h-[48px] text-base" autocomplete="email">
+                            </div>
+                            <div>
+                                <label for="business-type" class="block text-sm font-medium text-gray-300 mb-2">Business Type</label>
+                                <select id="business-type" name="business-type" required class="mt-1 block w-full pl-4 pr-10 py-4 text-base rounded-md bg-[#071124] border border-transparent focus:border-[var(--color-primary-600)] focus:ring-2 focus:ring-[var(--color-primary-600)] min-h-[48px]">
+                                    <option value="">Select business type</option>
+                                    <option>E-commerce</option>
+                                    <option>Service Business</option>
+                                    <option>Restaurant/Food</option>
+                                    <option>Healthcare</option>
+                                    <option>Real Estate</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="budget" class="block text-sm font-medium text-gray-300 mb-2">Budget</label>
+                                <select id="budget" name="budget" class="mt-1 block w-full pl-4 pr-10 py-4 text-base rounded-md bg-[#071124] border border-transparent focus:border-[var(--color-primary-600)] focus:ring-2 focus:ring-[var(--color-primary-600)] min-h-[48px]">
+                                    <option value="">Select budget range</option>
+                                    <option>€150/month (Starter)</option>
+                                    <option>€1,500 (Fast)</option>
+                                    <option>€3,000 (Pro)</option>
+                                    <option>€250+/month (Growth)</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label for="best-time" class="block text-sm font-medium text-gray-300 mb-2">Best Time to Contact</label>
+                                <select id="best-time" name="best-time" class="mt-1 block w-full pl-4 pr-10 py-4 text-base rounded-md bg-[#071124] border border-transparent focus:border-[var(--color-primary-600)] focus:ring-2 focus:ring-[var(--color-primary-600)] min-h-[48px]">
+                                    <option value="">Select preferred time</option>
+                                    <option>Morning (9AM - 12PM)</option>
+                                    <option>Afternoon (12PM - 5PM)</option>
+                                    <option>Evening (5PM - 8PM)</option>
+                                    <option>Anytime</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <button type="submit" class="w-full inline-flex justify-center py-4 px-6 border border-transparent shadow-sm text-base font-medium rounded-md text-white btn-primary-glow focus-ring disabled:opacity-50 min-h-[48px] touch-manipulation">
+                                    book a free call
+                                </button>
+                            </div>
+                        </form>
+                        <div id="form-success" aria-live="polite" class="hidden mt-6 p-4 bg-green-900/50 text-green-300 rounded-md text-center">Thanks — we’ll review and email you within 48 hours.</div>
+                        <div id="form-error" aria-live="assertive" class="hidden mt-6 p-4 bg-red-900/50 text-red-300 rounded-md text-center">Something went wrong — please email hello@wmdigital.com</div>
+                        <div class="mt-6 text-center text-sm text-gray-500">
+                            <p>GDPR compliant, secure connection.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-transparent">
+            <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 xl:grid-cols-3 xl:gap-6">
+                    <div class="space-y-6 xl:col-span-1">
+                        <a href="#" class="text-white text-3xl font-bold tracking-wider">Velio</a>
+                        <p class="text-gray-400 text-base">Fast websites, built in partnership.</p>
+                        <div class="flex space-x-4"><a href="#" class="text-gray-400 hover:text-white"><span class="sr-only">LinkedIn</span><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clip-rule="evenodd"/></svg></a><a href="#" class="text-gray-400 hover:text-white"><span class="sr-only">Twitter</span><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.71v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" /></svg></a></div>
+                    </div>
+                    <div class="mt-6 sm:mt-8 xl:mt-0 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 xl:col-span-2">
+                        <div><h3 class="text-sm font-semibold text-gray-200 tracking-wider uppercase">Quick Links</h3><ul class="mt-3 space-y-3"><li><a href="services.html" class="text-base text-gray-400 hover:text-white">Services</a></li><li><a href="pricing.html" class="text-base text-gray-400 hover:text-white">Pricing</a></li></ul></div>
+                <div><h3 class="text-sm font-semibold text-gray-200 tracking-wider uppercase">Legal</h3><ul class="mt-3 space-y-3"><li><a href="privacy-policy.html" class="text-base text-gray-400 hover:text-white">Privacy Policy & Terms</a></li></ul></div>
+                    </div>
+                </div>
+                <div class="mt-6 sm:mt-8 border-t border-gray-800 pt-4 sm:pt-6"><p class="text-base text-gray-400 text-center">&copy; <span id="copyright-year"></span> Velio. All rights reserved.</p></div>
+            </div>
+        </footer>
+    </div>
+    
+
+
+    <!-- Exit-Intent Modal -->
+    <div id="exit-intent-modal" class="exit-modal hidden fixed inset-0 bg-black bg-opacity-70 z-50 items-center justify-center p-4" style="opacity: 0;">
+        <div class="bg-[var(--color-surface)] rounded-lg shadow-xl p-4 max-w-md w-full text-center relative">
+            <button id="close-modal-btn" class="absolute top-4 right-4 text-gray-500 hover:text-white">&times;</button>
+            <h3 class="text-2xl font-bold text-white">Wait! Before you go...</h3>
+            <p class="mt-4 text-[var(--color-muted)]">Get a free, no-obligation Website Audit to discover how you can improve your leads and conversions.</p>
+            <a href="contact.html" class="mt-6 inline-block w-full btn-primary-glow text-white font-semibold py-4 px-8 rounded-lg text-lg transition duration-300 min-h-[44px]">Get My Free Audit</a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- 3D Particle Network Background ---
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('bg-canvas'), alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            camera.position.z = 300;
+
+            let particles, positions, lines, lineMaterial;
+            const particleCount = 100;
+            const maxDistance = 100;
+            let mouseX = 0, mouseY = 0;
+
+            function initParticles() {
+                particles = new THREE.BufferGeometry();
+                positions = new Float32Array(particleCount * 3);
+
+                for (let i = 0; i < particleCount; i++) {
+                    const x = Math.random() * 800 - 400;
+                    const y = Math.random() * 800 - 400;
+                    const z = Math.random() * 800 - 400;
+                    positions[i * 3] = x;
+                    positions[i * 3 + 1] = y;
+                    positions[i * 3 + 2] = z;
+                }
+                particles.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+                const particleMaterial = new THREE.PointsMaterial({ color: 0x8b5cf6, size: 2 });
+                const particleSystem = new THREE.Points(particles, particleMaterial);
+                scene.add(particleSystem);
+
+                lineMaterial = new THREE.LineBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.1 });
+                const lineGeometry = new THREE.BufferGeometry();
+                lines = new THREE.LineSegments(lineGeometry, lineMaterial);
+                scene.add(lines);
+            }
+
+            function animateParticles() {
+                requestAnimationFrame(animateParticles);
+                
+                const p = particles.attributes.position.array;
+                for (let i = 0; i < particleCount; i++) {
+                    p[i * 3 + 2] += 0.3;
+                    if (p[i * 3 + 2] > 400) {
+                        p[i * 3 + 2] = -400;
+                    }
+                }
+                particles.attributes.position.needsUpdate = true;
+
+                const linePositions = [];
+                for (let i = 0; i < particleCount; i++) {
+                    for (let j = i + 1; j < particleCount; j++) {
+                        const dx = p[i * 3] - p[j * 3];
+                        const dy = p[i * 3 + 1] - p[j * 3 + 1];
+                        const dz = p[i * 3 + 2] - p[j * 3 + 2];
+                        const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+
+                        if (dist < maxDistance) {
+                            linePositions.push(p[i * 3], p[i * 3 + 1], p[i * 3 + 2]);
+                            linePositions.push(p[j * 3], p[j * 3 + 1], p[j * 3 + 2]);
+                        }
+                    }
+                }
+                lines.geometry.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
+                
+                camera.position.x += (mouseX - camera.position.x) * 0.05;
+                camera.position.y += (-mouseY - camera.position.y) * 0.05;
+                camera.lookAt(scene.position);
+
+                renderer.render(scene, camera);
+            }
+
+            function onMouseMove(event) {
+                mouseX = (event.clientX - window.innerWidth / 2) / 5;
+                mouseY = (event.clientY - window.innerHeight / 2) / 5;
+            }
+            
+            document.addEventListener('mousemove', onMouseMove);
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+
+            initParticles();
+            animateParticles();
+
+            // --- Helper Functions ---
+            function trapFocus(container) {
+              const focusable = container.querySelectorAll('a, button, input, [tabindex]:not([tabindex="-1"])');
+              if (focusable.length === 0) return () => {};
+              const first = focusable[0], last = focusable[focusable.length - 1];
+              function handle(e){
+                if (e.key !== 'Tab') return;
+                if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+                else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+              }
+              container.addEventListener('keydown', handle);
+              return () => container.removeEventListener('keydown', handle);
+            }
+
+            let removeFocusTrap = () => {};
+
+            // --- Mobile Menu Toggle ---
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const hamburgerIcon = document.getElementById('hamburger-icon');
+            const closeIcon = document.getElementById('close-icon');
+            mobileMenuButton.addEventListener('click', () => {
+                const isExpanded = mobileMenuButton.getAttribute('aria-expanded') === 'true';
+                mobileMenuButton.setAttribute('aria-expanded', !isExpanded);
+                mobileMenu.classList.toggle('hidden');
+                hamburgerIcon.classList.toggle('hidden');
+                closeIcon.classList.toggle('hidden');
+
+                if (!isExpanded) {
+                    removeFocusTrap = trapFocus(mobileMenu);
+                } else {
+                    removeFocusTrap();
+                }
+            });
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    hamburgerIcon.classList.remove('hidden');
+                    closeIcon.classList.add('hidden');
+                    mobileMenuButton.setAttribute('aria-expanded', 'false');
+                    removeFocusTrap();
+                });
+            });
+
+            // --- Sticky Header with Enhanced Transparency ---
+            const header = document.getElementById('main-header');
+            
+            function updateHeaderOnScroll() {
+                const scrolled = window.scrollY > 50;
+                if (scrolled) {
+                    header.style.backgroundColor = 'rgba(17, 24, 39, 0.95)';
+                    header.style.backdropFilter = 'blur(16px)';
+                    header.style.borderBottomColor = 'rgba(255, 255, 255, 0.2)';
+                } else {
+                    header.style.backgroundColor = 'rgba(17, 24, 39, 0.2)';
+                    header.style.backdropFilter = 'blur(8px)';
+                    header.style.borderBottomColor = 'rgba(255, 255, 255, 0.1)';
+                }
+            }
+            
+            window.addEventListener('scroll', updateHeaderOnScroll);
+            updateHeaderOnScroll(); // Initial call
+
+            // --- Dynamic Copyright Year ---
+            document.getElementById('copyright-year').textContent = new Date().getFullYear();
+
+            // --- Contact Form Submission ---
+            const contactForm = document.getElementById('contact-form');
+            const formSuccessMessage = document.getElementById('form-success');
+            const formErrorMessage = document.getElementById('form-error');
+            contactForm.addEventListener('submit', async (e) => {
+              e.preventDefault();
+              const submitBtn = contactForm.querySelector('button[type="submit"]');
+              submitBtn.disabled = true;
+              submitBtn.textContent = 'Sending...';
+
+              const data = Object.fromEntries(new FormData(contactForm));
+              try {
+                // In a real app, this would be '/api/lead'
+                const res = await new Promise(resolve => setTimeout(() => resolve({ ok: true }), 1000)); // Simulating network request
+                if(!res.ok) throw new Error('submit failed');
+                
+                contactForm.style.display = 'none';
+                formSuccessMessage.classList.remove('hidden');
+
+                // push to dataLayer for GTM / analytics
+                window.dataLayer = window.dataLayer || [];
+                window.dataLayer.push({ event: 'generate_lead', lead_source: data.utm_source || 'direct', budget_range: data.budget || '' });
+
+                // optionally gtag event
+                if(typeof gtag === 'function') gtag('event','generate_lead',{method:'website_form'});
+
+              } catch(err) {
+                formErrorMessage.classList.remove('hidden');
+                console.error(err);
+              } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Send Message';
+              }
+            });
+
+            // --- Calendly Initialization ---
+            function initCalendly(){
+              if(typeof Calendly === 'undefined' || window._calendlyInited) return;
+              if(document.getElementById('calendly-inline')){
+                Calendly.initInlineWidget({ url: 'https://calendly.com/YOUR_USERNAME/30min', parentElement: document.getElementById('calendly-inline')});
+                window._calendlyInited = true;
+              }
+            }
+
+            // Initialize Calendly directly
+            initCalendly();
+            
+            // --- FAQ Accordion & Schema Generation ---
+            const faqs = [
+                { q: "What does a website cost?", a: "The initial design and build is free. You only pay the €150/month subscription for hosting, maintenance, and support." },
+                { q: "How long does it take to build?", a: "Most websites are designed, built, and live within 1-2 weeks." },
+                { q: "Do I own my website?", a: "Yes. You can take your website files to any other provider at any time for a one-time €500 transfer fee." }
+            ];
+            const faqContainer = document.getElementById('faq-container');
+            const faqSchemaScript = document.getElementById('faq-schema');
+            const faqSchema = JSON.parse(faqSchemaScript.textContent);
+
+            faqs.forEach(faq => {
+                const faqItem = document.createElement('div');
+                faqItem.className = 'border border-gray-800 rounded-lg';
+                faqItem.innerHTML = `
+                    <button class="faq-question w-full flex justify-between items-center text-left p-4 font-semibold text-white">
+                        <span>${faq.q}</span>
+                        <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-answer p-4 pt-0 text-gray-400 hidden">
+                        ${faq.a}
+                    </div>
+                `;
+                faqContainer.appendChild(faqItem);
+                
+                faqSchema.mainEntity.push({
+                    "@type": "Question",
+                    "name": faq.q,
+                    "acceptedAnswer": { "@type": "Answer", "text": faq.a }
+                });
+            });
+            faqSchemaScript.textContent = JSON.stringify(faqSchema);
+
+            faqContainer.addEventListener('click', (e) => {
+                const question = e.target.closest('.faq-question');
+                if (question) {
+                    const answer = question.nextElementSibling;
+                    const icon = question.querySelector('svg');
+                    answer.classList.toggle('hidden');
+                    icon.classList.toggle('rotate-180');
+                }
+            });
+
+            // --- UTM & Landing Page Capture ---
+            (function(){
+              const params = new URLSearchParams(location.search);
+              const utms = ['utm_source','utm_medium','utm_campaign','gclid'];
+              utms.forEach(k => {
+                const v = params.get(k);
+                if(v) localStorage.setItem(k, v);
+              });
+              localStorage.setItem('landing_page', location.pathname + location.search);
+
+              function populateHidden() {
+                ['utm_source','utm_medium','utm_campaign','landing_page','gclid'].forEach(k=>{
+                  const el = document.getElementById(k);
+                  if(!el) return;
+                  el.value = localStorage.getItem(k) || '';
+                });
+              }
+              populateHidden();
+              if(contactForm) contactForm.addEventListener('submit', populateHidden, true); // Use capture to run before main submit handler
+            })();
+
+            // --- reCAPTCHA ---
+            // IMPORTANT: Replace 'YOUR_SITE_KEY' with your actual Google reCAPTCHA v3 site key.
+            const recaptchaSiteKey = 'YOUR_SITE_KEY';
+
+            if (typeof grecaptcha !== 'undefined' && recaptchaSiteKey !== 'YOUR_SITE_KEY') {
+                const recaptchaInput = document.createElement('input');
+                recaptchaInput.type = 'hidden';
+                recaptchaInput.name = 'g-recaptcha-response';
+                contactForm.appendChild(recaptchaInput);
+
+                grecaptcha.ready(function(){
+                  grecaptcha.execute(recaptchaSiteKey, {action:'contact_form'}).then(function(token){
+                    recaptchaInput.value = token;
+                  });
+                });
+            } else if (recaptchaSiteKey === 'YOUR_SITE_KEY') {
+                console.warn('reCAPTCHA is not configured. Please replace "YOUR_SITE_KEY" with your actual site key to enable spam protection.');
+            }
+
+            // --- Timed Modal ---
+            const modal = document.getElementById('exit-intent-modal');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            
+            const showModal = () => {
+                if (sessionStorage.getItem('modal_shown')) return;
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                setTimeout(() => modal.style.opacity = 1, 10);
+                sessionStorage.setItem('modal_shown', 'true');
+            };
+
+            const hideModal = () => {
+                modal.style.opacity = 0;
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                }, 300);
+            };
+            
+            // Show modal after 5 minutes (300000 milliseconds)
+            setTimeout(showModal, 300000);
+
+            closeModalBtn.addEventListener('click', hideModal);
+            modal.querySelector('a').addEventListener('click', hideModal);
+
+            // --- Scroll Animations ---
+            const animationObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            const sectionsToReveal = document.querySelectorAll('.reveal-on-scroll');
+            sectionsToReveal.forEach(section => {
+                animationObserver.observe(section);
+            });
+        });
+    </script>
+    
+    <!-- Bottom Blur Layer -->
+    <div class="fixed bottom-0 left-0 right-0 h-10 bg-gradient-to-t from-[var(--color-background)] via-[var(--color-background)]/80 to-transparent backdrop-blur-xs pointer-events-none z-30"></div>
+</body>
+</html>

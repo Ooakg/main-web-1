@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Primary Meta Tags -->
+    <title>Terms of Service — Velio</title>
+    <meta name="description" content="Terms of Service for Velio. Learn about the terms and conditions that govern the use of our web design and development services." />
+    <link rel="canonical" href="https://yourdomain.com/terms-of-service" />
+
+    <!-- Performance Preconnects -->
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" as="style">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://yourdomain.com/terms-of-service" />
+    <meta property="og:title" content="Terms of Service — Velio" />
+    <meta property="og:description" content="Terms of Service for Velio web design and development services." />
+    <meta property="og:image" content="https://placehold.co/1200x630/0f1724/ffffff?text=Velio+Terms" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://yourdomain.com/terms-of-service" />
+    <meta property="twitter:title" content="Terms of Service — Velio" />
+    <meta property="twitter:description" content="Terms of Service for Velio web design and development services." />
+    <meta property="twitter:image" content="https://placehold.co/1200x630/0f1724/ffffff?text=Velio+Terms" />
+
+    <!-- Production-ready CSS (replaces Tailwind CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Three.js for 3D background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <style>
+        :root {
+            --color-bg: #0b0f1a;
+            --color-surface: #0f1724;
+            --color-primary: #8b5cf6;
+            --color-primary-600: #7c3aed;
+            --color-accent: #22d3ee;
+            --color-muted: #cbd5e1;
+            --color-white: #ffffff;
+            --radius-lg: 1rem;
+            --shadow-soft: 0 6px 24px rgba(12, 18, 31, .45);
+        }
+        html { scroll-behavior: smooth; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--color-bg);
+            color: var(--color-muted);
+        }
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            box-shadow: inset 0 0 150px 50px rgba(34, 211, 238, 0.1);
+            pointer-events: none;
+            z-index: 100;
+        }
+        .sticky-header { 
+            position: sticky; 
+            top: 0; 
+            z-index: 50; 
+            background-color: rgba(11, 15, 26, 0.8); 
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-section {
+            background: rgba(15, 23, 36, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s cubic-bezier(0.175, 0.885, 0.32, 1.275), transform 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .reveal-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Main Container -->
+    <div class="max-w-6xl mx-auto bg-transparent shadow-2xl rounded-b-xl overflow-hidden">
+
+        <!-- Header -->
+        <header class="sticky-header">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-20">
+                    <div class="flex-shrink-0">
+                        <a href="index.html" class="flex items-center space-x-2 text-white text-2xl font-bold tracking-wider focus-ring rounded group">
+                            <div class="w-8 h-8 bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-accent)] rounded-lg flex items-center justify-center transform group-hover:scale-110 transition-transform duration-300">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                </svg>
+                            </div>
+                            <span class="bg-gradient-to-r from-white to-[var(--color-accent)] bg-clip-text text-transparent">Velio</span>
+                        </a>
+                    </div>
+                    <nav role="navigation" class="hidden md:block">
+                        <div class="ml-10 flex items-center space-x-4">
+                            <a href="index.html" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium focus-ring" style="cursor: pointer;">Home</a>
+                <a href="services.html" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium focus-ring">Services</a>
+                <a href="pricing.html" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium focus-ring">Pricing</a>
+                <a href="contact.html" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium focus-ring">Contact</a>
+                        </div>
+                    </nav>
+                    <div class="hidden md:block">
+                        <a href="contact.html" class="inline-flex items-center px-5 py-3 rounded-lg font-semibold shadow-md transition-transform transform hover:-translate-y-0.5 focus-ring text-white btn-primary-glow">
+                            book a free call
+                        </a>
+                    </div>
+                    <div class="-mr-2 flex md:hidden">
+                        <button type="button" id="mobile-menu-button" class="bg-gray-800 bg-opacity-50 inline-flex items-center justify-center p-3 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus-ring min-h-[44px] min-w-[44px]" aria-controls="mobile-menu" aria-expanded="false">
+                            <span class="sr-only">Open main menu</span>
+                            <svg id="hamburger-icon" class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                            <svg id="close-icon" class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Mobile Navigation Menu -->
+        <div class="md:hidden" id="mobile-menu" style="display: none;">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-gray-900/95 backdrop-blur-md border-t border-gray-700/50">
+                <a href="index.html" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium focus-ring">Home</a>
+                <a href="services.html" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium focus-ring">Services</a>
+                <a href="pricing.html" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium focus-ring">Pricing</a>
+                <a href="contact.html" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium focus-ring">Contact</a>
+                <div class="pt-4 pb-3 border-t border-gray-700">
+                    <a href="contact.html" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-white bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-accent)] hover:from-[var(--color-accent)] hover:to-[var(--color-primary)] transition-all duration-300 focus-ring">
+                        book a free call
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="px-4 sm:px-6 lg:px-8 py-12">
+            <!-- Hero Section -->
+            <section class="text-center mb-16 reveal-on-scroll">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6">
+                    <span class="text-gradient">Terms of Service</span>
+                </h1>
+                <p class="text-xl text-[var(--color-muted)] max-w-3xl mx-auto leading-relaxed">
+                    These terms and conditions govern the legal relationship between Velio and our clients.
+                </p>
+                <p class="text-sm text-[var(--color-muted)] mt-4">
+                    Last updated: August 22, 2025
+                </p>
+            </section>
+
+            <!-- Terms of Service Content -->
+            <section class="max-w-4xl mx-auto">
+                <div class="glass-section rounded-2xl p-8 mb-8 reveal-on-scroll">
+                    <div class="space-y-4 text-[var(--color-muted)]">
+                        <p>Welcome to Velio. These terms and conditions govern the legal relationship between Velio ("we," "us") and our clients ("you"). They apply to all offers and agreements for our services. The formal proposal, these terms, and our Privacy Policy together form the complete agreement (the "Agreement"). In the event of any conflict between a project proposal and these terms, the terms of the proposal shall take precedence.</p>
+                    </div>
+                </div>
+
+                <div class="glass-section rounded-2xl p-8 mb-8 reveal-on-scroll">
+                    <h2 class="text-2xl font-bold text-white mb-6">1. The Agreement &amp; Our Services</h2>
+                    <div class="space-y-4 text-[var(--color-muted)]">
+                        <h3 class="text-lg font-semibold text-white">1.1. Scope of Work</h3>
+                        <p>The Agreement governs all services provided by Velio, including web design, development, and hosting. The specific scope of work for your project will be detailed in a formal proposal, which you must approve before work begins. Any work requested outside this scope will require a separate agreement and may incur additional costs.</p>
+                        
+                        <h3 class="text-lg font-semibold text-white mt-6">1.2. Performance of Services</h3>
+                        <p>Velio will perform all services to the best of our ability. Our obligations are of means, not of results. Any delivery timelines provided are indicative and not legally binding.</p>
+                        
+                        <h3 class="text-lg font-semibold text-white mt-6">1.3. Revisions &amp; Feedback</h3>
+                        <p>The design and development process includes a set number of revision rounds. A "round of revisions" is defined as a single, consolidated list of feedback provided by the Client at a specific stage.</p>
+                        <p><strong>Monthly Subscription Plans ("Starter," "Growth"):</strong> For the "Starter" plan, this includes a maximum of two (2) rounds of minor revisions. For the "Growth" plan, the number of revision rounds will be specified in the project proposal. Minor revisions include changes to text, logos, and colors. Requests to change structural elements or add complex features that require significant coding time will be considered extra work and billed separately.</p>
+                        <p><strong>One-Time Payment Plans ("Fast," "Pro"):</strong> Includes a maximum of three (3) rounds of revisions. The same rules for minor and major changes apply.</p>
+                        
+                        <h3 class="text-lg font-semibold text-white mt-6">1.4. Subcontractors &amp; External Tools</h3>
+                        <p>The Client acknowledges that Velio may engage subcontractors and utilize various third-party services, platforms, and software tools to facilitate the design and development process. We select these tools to enhance efficiency and deliver a high-quality final product.</p>
+                    </div>
+                </div>
+
+                <div class="glass-section rounded-2xl p-8 mb-8 reveal-on-scroll">
+                    <h2 class="text-2xl font-bold text-white mb-6">2. Your Responsibilities as a Client</h2>
+                    <div class="space-y-4 text-[var(--color-muted)]">
+                        <h3 class="text-lg font-semibold text-white">2.1. Content &amp; Timeliness</h3>
+                        <p>You agree to provide all necessary content (text, images, logos) in a timely manner. You guarantee that you own or have the legal right to use all content you provide to us. Delays in providing content may impact the project timeline.</p>
+                        
+                        <h3 class="text-lg font-semibold text-white mt-6">2.2. Third-Party Materials</h3>
+                        <p>You are responsible for providing all necessary images and a domain name for your project. If images are not delivered in a timely manner, we will complete the website using stock placeholder images or no images at all. If the project requires the purchase of premium third-party materials (e.g., specific fonts, stock photos, or software plugins), you will be responsible for the cost of these licenses.</p>
+                    </div>
+                </div>
+
+                <div class="glass-section rounded-2xl p-8 mb-8 reveal-on-scroll">
+                    <h2 class="text-2xl font-bold text-white mb-6">3. Fees, Payments &amp; Cancellation</h2>
+                    <div class="space-y-4 text-[var(--color-muted)]">
+                        <h3 class="text-lg font-semibold text-white">3.1. Invoicing &amp; Payment Terms</h3>
+                        <p>All invoices are payable within 30 calendar days.</p>
+                        <p><strong>Monthly Subscription Plans ("Starter," "Growth"):</strong> The "Starter" plan requires a recurring monthly payment for a minimum term of 12 months. The "Growth" plan requires a custom monthly payment as defined in the proposal. Our hosting is subject to a fair use policy for typical small business traffic. Sustained high resource usage may require an upgrade to a more robust hosting plan, which will be discussed with you at an additional cost.</p>
+                        <p><strong>One-Time Payment Plans ("Fast," "Pro"):</strong> You agree to pay the full fee as quoted. Typically, 50% is due upfront to begin the project, and the final 50% is due upon completion, before the website is launched.</p>
+                        
+                        <h3 class="text-lg font-semibold text-white mt-6">3.2. Refund Policy</h3>
+                        <p>All upfront payments and deposits are non-refundable as they are used to allocate resources and schedule your project.</p>
+                        
+                        <h3 class="text-lg font-semibold text-white mt-6">3.3. Late Payment</h3>
+                        <p>If an invoice is not paid on time, we reserve the right to suspend all services, including your website hosting. The outstanding amount will be increased by:</p>
+                        <p>(i) Late payment interest of 1% per month.</p>
+                        <p>(ii) A fixed damage compensation of up to 15% of the unpaid amount (minimum €250).</p>
+                        <p>A reactivation fee of €150 may be charged to restore services after a suspension for non-payment.</p>
+                        
+                        <h3 class="text-lg font-semibold text-white mt-6">3.4. Cancellation &amp; Termination</h3>
+                        <p><strong>Cancellation by You (One-Time Plans):</strong> If you cancel a project before completion, you will be liable for all hours worked up to that point, with a minimum cancellation fee of 30% of the total project value. Upon settlement of the final invoice, we will provide you with all work files in their current state, 'as-is' and without warranty.</p>
+                        <p><strong>Cancellation by You (Monthly Plans):</strong> You may terminate your subscription at any time after the minimum term specified in your proposal (typically 12 months for the "Starter" plan) by providing 30 days' written notice.</p>
+                        <p><strong>Termination by Us:</strong> We reserve the right to terminate the Agreement if you fail to meet your obligations (like payment) within 10 days of a written notice.</p>
+                    </div>
+                </div>
+
+                <div class="glass-section rounded-2xl p-8 mb-8 reveal-on-scroll">
+                    <h2 class="text-2xl font-bold text-white mb-6">4. Intellectual Property &amp; Ownership</h2>
+                    <div class="space-y-4 text-[var(--color-muted)]">
+                        <h3 class="text-lg font-semibold text-white">4.1. Ownership of Work Product</h3>
+                        <p>Upon full payment of all fees, you will own the final website design and content. However, we retain ownership of our underlying code frameworks, development methodologies, and any pre-existing intellectual property.</p>
+                        
+                        <h3 class="text-lg font-semibold text-white mt-6">4.2. Portfolio Rights</h3>
+                        <p>We reserve the right to display your completed project in our portfolio and marketing materials unless you specifically request otherwise in writing.</p>
+                        
+                        <h3 class="text-lg font-semibold text-white mt-6">4.3. Third-Party Components</h3>
+                        <p>Your website may include third-party components (plugins, themes, etc.) that remain the property of their respective owners and are subject to their licensing terms.</p>
+                    </div>
+                </div>
+
+                <div class="glass-section rounded-2xl p-8 mb-8 reveal-on-scroll">
+                    <h2 class="text-2xl font-bold text-white mb-6">5. Warranties &amp; Support</h2>
+                    <div class="space-y-4 text-[var(--color-muted)]">
+                        <h3 class="text-lg font-semibold text-white">5.1. Warranty Period</h3>
+                        <p>We provide a 30-day warranty on all new websites, covering technical bugs and functionality issues (not design changes or new feature requests).</p>
+                        
+                        <h3 class="text-lg font-semibold text-white mt-6">5.2. Ongoing Support</h3>
+                        <p><strong>Monthly Plans:</strong> Include ongoing support and maintenance as outlined in your specific plan.</p>
+                        <p><strong>One-Time Plans:</strong> Support after the 30-day warranty period is available at our standard hourly rate.</p>
+                        
+                        <h3 class="text-lg font-semibold text-white mt-6">5.3. Disclaimer</h3>
+                        <p>Except as expressly stated, we provide our services "as-is" without warranties of any kind. We do not guarantee that your website will be error-free or uninterrupted.</p>
+                    </div>
+                </div>
+
+                <div class="glass-section rounded-2xl p-8 mb-8 reveal-on-scroll">
+                    <h2 class="text-2xl font-bold text-white mb-6">6. Limitation of Liability</h2>
+                    <div class="space-y-4 text-[var(--color-muted)]">
+                        <p>To the maximum extent permitted by law, our total liability for any claims related to our services shall not exceed the total amount you paid us in the 12 months preceding the claim.</p>
+                        <p>We shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including but not limited to loss of profits, data, or business opportunities.</p>
+                    </div>
+                </div>
+
+                <div class="glass-section rounded-2xl p-8 mb-8 reveal-on-scroll">
+                    <h2 class="text-2xl font-bold text-white mb-6">7. Force Majeure</h2>
+                    <div class="space-y-4 text-[var(--color-muted)]">
+                        <p>Neither party shall be liable for any failure or delay in performance due to circumstances beyond their reasonable control, including but not limited to acts of God, natural disasters, war, terrorism, labor disputes, or government actions.</p>
+                    </div>
+                </div>
+
+                <div class="glass-section rounded-2xl p-8 mb-8 reveal-on-scroll">
+                    <h2 class="text-2xl font-bold text-white mb-6">8. Governing Law &amp; Dispute Resolution</h2>
+                    <div class="space-y-4 text-[var(--color-muted)]">
+                        <p>This Agreement shall be governed by and construed in accordance with the laws of Belgium. Any disputes arising out of or relating to this Agreement shall be resolved through binding arbitration in accordance with the rules of the Belgian Centre for Arbitration and Mediation, except that either party may seek injunctive relief in any court of competent jurisdiction.</p>
+                    </div>
+                </div>
+
+                <div class="glass-section rounded-2xl p-8 mb-8 reveal-on-scroll">
+                    <h2 class="text-2xl font-bold text-white mb-6">9. Entire Agreement &amp; Severability</h2>
+                    <div class="space-y-4 text-[var(--color-muted)]">
+                        <p>This Agreement, together with any proposal or statement of work, constitutes the entire agreement between the parties and supersedes all prior negotiations, representations, or agreements. If any provision of this Agreement is found to be unenforceable, the remainder shall continue in full force and effect.</p>
+                    </div>
+                </div>
+
+                <div class="glass-section rounded-2xl p-8 mb-8 reveal-on-scroll">
+                    <h2 class="text-2xl font-bold text-white mb-6">10. Amendments</h2>
+                    <div class="space-y-4 text-[var(--color-muted)]">
+                        <p>We may update these Terms of Service from time to time. We will notify you of any material changes by posting the new Terms of Service on our website and updating the "Last updated" date. Your continued use of our services after such changes constitutes acceptance of the new terms.</p>
+                    </div>
+                </div>
+
+                <div class="glass-section rounded-2xl p-8 reveal-on-scroll">
+                    <h2 class="text-2xl font-bold text-white mb-6">11. Contact Information</h2>
+                    <div class="space-y-4 text-[var(--color-muted)]">
+                        <p>If you have any questions about these Terms of Service, please contact us:</p>
+                        <div class="mt-4">
+                            <p><strong>Email:</strong> info@velio.be</p>
+                            <p><strong>Phone:</strong> +32 3 123 45 67</p>
+                            <p><strong>Address:</strong> Antwerp, Belgium</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-transparent">
+            <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+                <div class="xl:grid xl:grid-cols-3 xl:gap-8">
+                    <div class="space-y-8 xl:col-span-1">
+                        <div class="text-2xl font-bold text-white">WM Digital</div>
+                        <p class="text-gray-400 text-base max-w-md">Creating digital experiences that drive growth and success for businesses worldwide.</p>
+                        <div class="flex space-x-6">
+                            <a href="#" class="text-gray-400 hover:text-white" aria-label="LinkedIn">
+                                <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-white" aria-label="Twitter">
+                                <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="mt-12 grid grid-cols-2 gap-8 xl:mt-0 xl:col-span-2">
+                        <div class="md:grid md:grid-cols-2 md:gap-8">
+                            <div>
+                                <h3 class="text-sm font-semibold text-gray-200 tracking-wider uppercase">Services</h3>
+                                <ul class="mt-3 space-y-3">
+                                    <li><a href="services.html" class="text-base text-gray-400 hover:text-white">Web Design</a></li>
+                    <li><a href="services.html" class="text-base text-gray-400 hover:text-white">Development</a></li>
+                    <li><a href="services.html" class="text-base text-gray-400 hover:text-white">SEO</a></li>
+                    <li><a href="contact.html" class="text-base text-gray-400 hover:text-white">Consulting</a></li>
+                                </ul>
+                            </div>
+                            <div class="mt-12 md:mt-0">
+                                <h3 class="text-sm font-semibold text-gray-200 tracking-wider uppercase">Company</h3>
+                                <ul class="mt-3 space-y-3">
+                                    <li><a href="about.html" class="text-base text-gray-400 hover:text-white">About</a></li>
+                    <li><a href="services.html" class="text-base text-gray-400 hover:text-white">Portfolio</a></li>
+                    <li><a href="resources.html" class="text-base text-gray-400 hover:text-white">Resources</a></li>
+                    <li><a href="contact.html" class="text-base text-gray-400 hover:text-white">Contact</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="md:grid md:grid-cols-1 md:gap-8">
+                            <div>
+                            <h3 class="text-sm font-semibold text-gray-200 tracking-wider uppercase">Legal</h3>
+                            <ul class="mt-3 space-y-3">
+                                <li><a href="privacy-policy.html" class="text-base text-gray-400 hover:text-white">Privacy Policy</a></li>
+                                <li><a href="terms-of-service.html" class="text-base text-gray-400 hover:text-white">Terms of Service</a></li>
+                            </ul>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-12 border-t border-gray-700 pt-8">
+                    <p class="text-base text-gray-400 xl:text-center">&copy; 2025 WM Digital. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const hamburgerIcon = document.getElementById('hamburger-icon');
+        const closeIcon = document.getElementById('close-icon');
+        
+        if (mobileMenuButton && mobileMenu) {
+            mobileMenuButton.addEventListener('click', () => {
+                const isHidden = mobileMenu.style.display === 'none' || mobileMenu.style.display === '';
+                
+                if (isHidden) {
+                    mobileMenu.style.display = 'block';
+                    mobileMenuButton.setAttribute('aria-expanded', 'true');
+                    if (hamburgerIcon) hamburgerIcon.classList.add('hidden');
+                    if (closeIcon) closeIcon.classList.remove('hidden');
+                } else {
+                    mobileMenu.style.display = 'none';
+                    mobileMenuButton.setAttribute('aria-expanded', 'false');
+                    if (hamburgerIcon) hamburgerIcon.classList.remove('hidden');
+                    if (closeIcon) closeIcon.classList.add('hidden');
+                }
+            });
+        }
+
+        // Scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Header scroll effect
+        const header = document.querySelector('.sticky-header');
+        let lastScrollY = window.scrollY;
+
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            
+            if (scrollY > 50) {
+                header.style.backgroundColor = 'rgba(11, 15, 26, 0.95)';
+                header.style.backdropFilter = 'blur(20px)';
+                header.style.borderBottomColor = 'rgba(255, 255, 255, 0.2)';
+            } else {
+                header.style.backgroundColor = 'rgba(11, 15, 26, 0.8)';
+                header.style.backdropFilter = 'blur(10px)';
+                header.style.borderBottomColor = 'rgba(255, 255, 255, 0.1)';
+            }
+            
+            lastScrollY = scrollY;
+        });
+
+        // 3D Background Animation
+        let scene, camera, renderer, particles;
+
+        function init() {
+            const canvas = document.getElementById('bg-canvas');
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+
+            // Create particles
+            const geometry = new THREE.BufferGeometry();
+            const particleCount = 1000;
+            const positions = new Float32Array(particleCount * 3);
+
+            for (let i = 0; i < particleCount * 3; i++) {
+                positions[i] = (Math.random() - 0.5) * 2000;
+            }
+
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+            const material = new THREE.PointsMaterial({
+                color: 0x22d3ee,
+                size: 2,
+                transparent: true,
+                opacity: 0.6
+            });
+
+            particles = new THREE.Points(geometry, material);
+            scene.add(particles);
+
+            camera.position.z = 1000;
+
+            animate();
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            particles.rotation.x += 0.0005;
+            particles.rotation.y += 0.0005;
+
+            renderer.render(scene, camera);
+        }
+
+        function onWindowResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+
+        window.addEventListener('resize', onWindowResize);
+        window.addEventListener('load', init);
+    </script>
+</body>
+</html>
